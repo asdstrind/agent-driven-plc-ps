@@ -1,0 +1,10 @@
+* -text
+*.zip binary
+*.psz binary
+*.mp4 binary
+*.gif binary
+*.png binary
+*.jpg binary
+*.xlsx binary
+*.part* binary
+*.scl linguist-language=Structured-Text
