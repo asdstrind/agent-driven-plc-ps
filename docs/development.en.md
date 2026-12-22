@@ -99,6 +99,8 @@ PLC X, Y, Z map to PS j1, j3, j2 in that order. The [calibration table](../src/p
 | 8–10 | Extend, lower, release and retract | Step 8 aligns. Release waits for the low point |
 | 11–13 | Return both axes and end the order | Empty fork, correct pallet at FF01 and complete events |
 
+The [retrieval](../media/stage40/retrieval.mp4) and [storage](../media/stage40/storage.mp4) clips pair native stills from steps 5, 7 and 10 with the measured position trace. The grip and release events occur at steps 3 and 9.
+
 [![Recorded order 1](../media/order-en.gif)](../replay.html#en)
 
 *The preview displays each of 14 sampled steps for the same duration. The original test used simulated input at 22×. The preview does not represent machine cycle time.*

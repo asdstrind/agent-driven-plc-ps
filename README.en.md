@@ -22,14 +22,15 @@
 
 Follow the nine colored blocks on `YL_2` from S02 to FF01. A separate order takes the same pallet from FF05 back to S02. Both runs come from the Stage40 local loopback. The Y axis tracks **0–5 mm at 1∶1** and the lift is **15 mm**.
 
-| Order | 05 · Retract with load | 07 · Transfer | 10 · Placed |
-| --- | --- | --- | --- |
-| S02 → FF01 | ![Retract at S02](media/stills/s02-pick.png) | ![Carry to FF01](media/stills/s02-transfer.png) | ![Placed at FF01](media/stills/s02-drop.png) |
-| FF05 → S02 | ![Retract at FF05](media/stills/s02-in-fork.png) | ![Carry to S02](media/stills/s02-in-travel.png) | ![Placed at S02](media/stills/s02-in.png) |
+| [Retrieval · S02 → FF01](media/stage40/retrieval.mp4) | [Storage · FF05 → S02](media/stage40/storage.mp4) |
+| --- | --- |
+| [![S02 to FF01](media/stage40/retrieval.gif)](media/stage40/retrieval.mp4) | [![FF05 to S02](media/stage40/storage.gif)](media/stage40/storage.mp4) |
+
+*The 2× GIFs link to two videos. Each pairs three native PS16 stills on the left with an animated trace of the recorded pallet center on the right. The joint readings below follow the trace. The first still previews step 05 until its timestamp.*
 
 ### Match each capture to the recorded event
 
-PS picked the pallet at step 3 and released it at step 9. The captures above show the resulting states. Check the [event log](evidence/loopback/events.csv) and [raw samples](evidence/loopback/recording.zip) separately.
+PS picked the pallet at step 3 and released it at step 9. The [native stills](docs/gallery.en.md) show steps 5, 7 and 10. Check the [event log](evidence/loopback/events.csv) and [raw samples](evidence/loopback/recording.zip) separately.
 
 Open order 1 in [routes.csv](evidence/loopback/routes.csv) and steps 0–13 in [positions.csv](evidence/loopback/positions.csv). The pick occurs at X, Y, Z = 265, 5, 545 mm. Z rises to 560 mm and the fork retracts before the carriage travels. At FF01 the fork lowers 15 mm and releases `YL_2`. The 0.0002 mm placement discrepancy is a virtual measurement. It says nothing about machine precision.
 

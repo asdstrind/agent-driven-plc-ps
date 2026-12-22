@@ -2,9 +2,9 @@
 
 # Warehouse gallery
 
-**36 stills · 5 GIFs · 5 MP4 files**
+**36 stills · 7 GIFs · 7 MP4 files**
 
-The gallery includes field recordings, engineering screenshots, PS captures and local loopback traces. GIFs are accelerated or step-based. The silent H.264 copies keep the original timeline and on-screen text. Click a title or preview and use **Download raw file** if the browser offers no player.
+The gallery includes field recordings, engineering screenshots, PS captures and local loopback traces. GIFs are accelerated or step-based. The videos use H.264 and have no audio track. Click a title or preview and use **Download raw file** if the browser offers no player.
 
 ## On-site commissioning
 
@@ -18,6 +18,14 @@ The gallery includes field recordings, engineering screenshots, PS captures and 
 In the landscape clip, compare the blue mast on the laptop at left with the crane travelling along the rail at right. In the portrait clip, watch the fork descend on the left side of the rack and compare it with the model below. Each clip has its own time base. Neither measures synchronization latency. The [order log](../evidence/loopback/routes.csv) comes from the local loopback.
 
 ## 01　Stage40 · Rack and axes
+
+| [Retrieval · S02 → FF01](../media/stage40/retrieval.mp4) | [Storage · FF05 → S02](../media/stage40/storage.mp4) |
+| --- | --- |
+| [![S02 to FF01](../media/stage40/retrieval.gif)](../media/stage40/retrieval.mp4) | [![FF05 to S02](../media/stage40/storage.gif)](../media/stage40/storage.mp4) |
+
+*The 2× GIFs link to two videos. Each pairs three native PS16 stills on the left with an animated trace of the recorded pallet center on the right. The joint readings below follow the trace. The first still previews step 05 until its timestamp.*
+
+The clips cover steps 03–10 of jobs 1 and 2 in [20-all](../evidence/loopback/recording.zip). The 14.5 s retrieval uses 155 samples. The 15.8 s storage sequence uses 173. PS captures were taken at 25.55, 28.20 and 34.50 s for retrieval, then 49.55, 53.55 and 59.85 s for storage. Each video holds its last reading for an extra second. The right-hand icon shows position only. The trace cannot establish physical clearance. [Rendering source](../development/stage40/OrderFilm.cs)
 
 ![Initial cell](../media/stills/initial.png)
 
@@ -76,4 +84,4 @@ This earlier teammate study aligns at about 184 mm and places at FF01 at about 1
 
 ## 04　Inventory scope
 
-The December 21, 2026 inventory contained 195 curated image records with 191 distinct contents. Its 19 video files comprised two finished films, eight segments, four raw captures, three production intermediates and two teaching references. Three S15 videos remain from this set. We removed the early S05 film, segments, previews and cover because the load clipped through the model. Each of the two later field recordings contributes one still and one GIF.
+The December 21, 2026 inventory contained 195 curated image records with 191 distinct contents. Its 19 video files comprised two finished films, eight segments, four raw captures, three production intermediates and two teaching references. Three S15 videos remain from this set. We removed the early S05 film, segments, previews and cover because the load clipped through the model. Two new films and their GIFs use Stage40 captures and traces. Each of the two later field recordings contributes one still and one GIF.

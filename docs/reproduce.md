@@ -22,6 +22,15 @@ python verify.py
 
 **只看动画**　直接用浏览器打开下载的 [replay.html](../replay.html)。回放内嵌 `positions.csv` 和 `routes.csv` 的摘录，无外部请求。浏览器只切换、显示记录。页面中的 PLC 一栏为模拟值，PS 一栏为实测关节值，两者坐标系不同。
 
+### 重建 S02 出入库短片
+
+在安装了 .NET Framework 4.x 编译器、微软雅黑 UI 和 Consolas 的 Windows 上，将带 libx264 的 FFmpeg 加入 PATH。在仓库根目录编译 [OrderFilm.cs](../development/stage40/OrderFilm.cs)，指定一个新输出目录。程序读取六张 PS 截图和 `20-all/ps.tsv`，按每秒 20 帧保留最近一次采样，投影 `YL_2` 的世界坐标并显示 PS 关节毫米读数。右侧图标大小固定。生成过程不会启动 PS，也不进行碰撞计算。
+
+```powershell
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /r:System.Drawing.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll /out:OrderFilm.exe development\stage40\OrderFilm.cs
+.\OrderFilm.exe .\s02-review
+```
+
 ## 2　离线构建扩展
 
 Windows x64、PowerShell 7、.NET Framework C# 编译器及本机已授权安装的 PS16 SDK。脚本按原工作站位置寻找 `C:\Program Files\Tecnomatix_16.0\eMPower`。在 `src/ps16` 下运行，输出目录须尚不存在。

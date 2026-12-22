@@ -22,14 +22,15 @@
 
 跟着 S02 托盘 `YL_2` 上的九个色块，看它从货架送到 FF01，再看另一单从 FF05 送回 S02。两单均取自 Stage40 本机回环，Y 轴按 **0–5 mm、1∶1** 跟随，Z 轴取放高差为 **15 mm**。
 
-| 工单 | 05 · 带盘缩叉 | 07 · 转运 | 10 · 已放盘 |
-| --- | --- | --- | --- |
-| S02 → FF01 | ![S02 出库缩叉](media/stills/s02-pick.png) | ![移向 FF01](media/stills/s02-transfer.png) | ![放至 FF01](media/stills/s02-drop.png) |
-| FF05 → S02 | ![FF05 入库缩叉](media/stills/s02-in-fork.png) | ![移向 S02](media/stills/s02-in-travel.png) | ![放回 S02](media/stills/s02-in.png) |
+| [出库 · S02 → FF01](media/stage40/retrieval.mp4) | [入库 · FF05 → S02](media/stage40/storage.mp4) |
+| --- | --- |
+| [![S02 至 FF01](media/stage40/retrieval.gif)](media/stage40/retrieval.mp4) | [![FF05 至 S02](media/stage40/storage.gif)](media/stage40/storage.mp4) |
+
+*动图为 2 倍速，点击查看短片。左侧是 PS16 原生截图，右侧按采样回放托盘底心轨迹，下方显示同时刻的关节读数。开头先预览第 05 步缩叉后的画面。*
 
 ### 截图步号与交接事件
 
-PS 在第 3 步抓取，第 9 步释放。上表的截图记录的是动作后的状态。[交接事件](evidence/loopback/events.csv) 与[原始采样](evidence/loopback/recording.zip) 可分别核对。
+PS 在第 3 步抓取，第 9 步释放。短片左侧依次展示第 5、7、10 步的[原始截图](docs/gallery.md)。[交接事件](evidence/loopback/events.csv) 与[原始采样](evidence/loopback/recording.zip) 可分别核对。
 
 打开 [routes.csv](evidence/loopback/routes.csv) 的第 1 单，再看 [positions.csv](evidence/loopback/positions.csv) 的第 0–13 步。取盘时 X、Y、Z 为 265、5、545 mm。抬升时 Z 到 560 mm，货叉缩回后才横移。到 FF01 下降 15 mm，`YL_2` 解除附着。记录里的 0.0002 mm 是虚拟落点偏差，不能据此推算真机精度。
 

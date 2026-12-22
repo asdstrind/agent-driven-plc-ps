@@ -22,6 +22,15 @@ python verify.py
 
 **View the replay** · Open the downloaded [replay.html](../replay.html#en) locally. It reads embedded extracts from `positions.csv` and `routes.csv` without making network requests. The simulated PLC and observed PS columns use different coordinate frames.
 
+### Rebuild the two S02 clips
+
+On Windows, use a .NET Framework 4.x compiler, Microsoft YaHei UI, Consolas and FFmpeg with libx264 on PATH. From the repository root, compile [OrderFilm.cs](../development/stage40/OrderFilm.cs) and choose a new output directory. The renderer reads six PS captures and `20-all/ps.tsv`. It holds the most recent sample on a 20 fps clock, plots the world coordinates of `YL_2` and shows PS joint values in millimetres. The right-hand icon has a fixed screen size. No collision calculation or PS session runs during rendering.
+
+```powershell
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /r:System.Drawing.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll /out:OrderFilm.exe development\stage40\OrderFilm.cs
+.\OrderFilm.exe .\s02-review
+```
+
 ## 2 · Build the extension offline
 
 Use Windows x64, PowerShell 7, the .NET Framework compiler and a licensed local PS16 SDK. The script expects the original installation path `C:\Program Files\Tecnomatix_16.0\eMPower`. Run from `src/ps16` with a new output folder.
