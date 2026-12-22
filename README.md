@@ -1,4 +1,4 @@
-**简体中文** · [English](README.en.md)　　[开发全记录](docs/development.zh.md) · [MCP 与 Skill](docs/credits.zh.md) · [影像馆](docs/gallery.md) · [终版工程](projects/README.md)
+**简体中文** · [English](README.en.md)　　[开发全记录](docs/development.zh.md) · [MCP 与 Skill](docs/credits.zh.md) · [影像馆](docs/gallery.md) · [终版工程](projects/README.md) · [MIT 许可范围](LICENSING.md)
 
 # 完全基于 Agent 的 PLC 与 Process Simulate 开发
 
@@ -81,3 +81,7 @@ python verify.py
 [本机复验与构建](docs/reproduce.md) · [更多图片、动图与视频](docs/gallery.md) · [工程与材料使用范围](docs/credits.zh.md)
 
 本仓库目前为私有整理版。现场工程含设备组态，使用前需由实验室负责人核对实际设备和安全条件。公开发布前还需确认课程材料、组员模型和现场信息的使用范围。
+
+## 许可证
+
+本项目的原创代码与文档文字采用 [MIT 许可证](LICENSE)。上游 MCP、Skill 和依赖保留各自的许可和署名。原生 PLC 与 PS 工程、组员模型、实验数据和影像需另行确认授权。详见[许可范围](LICENSING.md)。

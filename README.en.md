@@ -1,4 +1,4 @@
-[简体中文](README.md) · **English**　　[Development log](docs/development.en.md) · [MCP & skills](docs/credits.en.md) · [Gallery](docs/gallery.md) · [Field projects](projects/README.md)
+[简体中文](README.md) · **English**　　[Development log](docs/development.en.md) · [MCP & skills](docs/credits.en.md) · [Gallery](docs/gallery.md) · [Field projects](projects/README.md) · [MIT license scope](LICENSING.md#license-scope)
 
 # Fully agent-driven PLC and Process Simulate development
 
@@ -81,3 +81,7 @@ python verify.py
 [Reproduction and build notes](docs/reproduce.md) · [More images, GIFs and videos](docs/gallery.md) · [Scope and attribution](docs/credits.en.md)
 
 This is a private release candidate. The field artifacts contain device configuration. A qualified lab operator must review the cell and safety conditions before use. Course materials, teammate assets and site-specific data still need review before publication.
+
+## License
+
+The project's original code and documentation text use the [MIT License](LICENSE). Upstream MCP servers, skills and dependencies retain their own terms and credits. Native PLC and PS projects, teammate models, test data and media require separate permission. See [license scope](LICENSING.md#license-scope).
