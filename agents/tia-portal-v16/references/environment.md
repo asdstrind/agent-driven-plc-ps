@@ -1,3 +1,5 @@
+**简体中文** · [English](environment.en.md)　 · 　[TIA V16 Skill](../SKILL.md)
+
 # 本机环境、MCP 接入与会话
 
 本文件记录 2026-11-24 在 D:\PLC 实测的 V16 环境。证据路径均为本机绝对路径。

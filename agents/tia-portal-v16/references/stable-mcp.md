@@ -1,3 +1,5 @@
+**简体中文** · [English](stable-mcp.en.md)　 · 　[TIA V16 Skill](../SKILL.md)
+
 # 稳定版 V16 MCP 60 项工具
 
 下文的 60 个工具与本机 v3.3.0.0 STDIO `tools/list` 逐项对应：审计时把服务返回的 `tools.json`（60 项）与下文 `##` 标题做过双向 diff，无缺项、无多项。参数以该 schema 为准，**必填**和可选来自 JSON Schema。V17 contract 是服务内部契约名称，不能用来改变工作目标版本。服务描述是能力契约；“已有 V16 原生工作流实录”只覆盖实际调用过的对象类型和步骤，不扩大为全部语义已验证。
@@ -577,4 +579,3 @@
 - `dryRun`，`boolean`，可选。默认 true。Exact foundation argument: dryRun
 - `confirm`，`boolean`，可选。默认 false。Exact foundation argument: confirm
 - `expectedProjectFile`，`string`，可选。默认 ""。Exact foundation argument: expectedProjectFile
-

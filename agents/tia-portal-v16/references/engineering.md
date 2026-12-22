@@ -1,3 +1,5 @@
+**简体中文** · [English](engineering.en.md)　 · 　[TIA V16 Skill](../SKILL.md)
+
 # 离线工程、硬件、变量、块与 LAD XML
 
 适用稳定版 v3.3.0 + V16 原生 Openness（统一正式运行时 `D:\PLC\skills\tia-portal-v16\runtime\PortalOffline.exe`）。实测证据来自 `D:\PLC\test_projects\PLC_Functional_Test_V16\`（`plc-functional-v16-evidence`）、`D:\PLC\test_projects\PLC_TankPump_V16\`（`plc-tankpump-v16-evidence` 与 `skill-maintenance-20261124-evidence`）及 `D:\PLC\test_projects\PLC_TrafficLight_DSH_V16\`（`PLC_TrafficLight_DSH_V16_evidence`）。

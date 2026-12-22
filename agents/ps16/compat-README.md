@@ -1,3 +1,5 @@
+**简体中文** · [English](compat-README.en.md)　 · 　[首页](../../README.md) · [MCP 与 Skill](../../docs/credits.zh.md)
+
 # Process Simulate 16.0 MCP 适配
 
 本目录以 Tecnomatix Process Simulate 16.0 eMS Standalone 和 SDK `16.0.0.400` 为目标。Windows x64 主线程宿主复用 TxAgent 的工具注册、同用户命名管道与实例心跳。独立 stdio bridge 使用工作区现有的 Codex App Server 配置。已验收旧版基点为 `1326ae2`。

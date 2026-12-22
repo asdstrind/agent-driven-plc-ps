@@ -3,6 +3,8 @@ name: tia-portal-v16
 description: 在 D:\PLC 使用本机 TIA Portal V16、Workbench STDIO、Openness 和人工 S7-PLCSIM 交接开发、编译及验证离线 PLC 工程。不依赖 Codex 专属工具，交付可直接人工仿真的完整工程与 7 类交付物。
 ---
 
+**简体中文** · [English](SKILL.en.md)　 · 　[命令速查](references/commands.md)
+
 # TIA Portal V16
 
 默认工作模式为**离线 PLC 工程开发与标准化人工 PLCSIM 仿真交接**。在 `D:\PLC` 使用独立 `test_projects\<工程名>\<工程名>.ap16` 与显式 Portal PID；保留既有验收工程、许可证与各客户端 MCP 配置。核心开发与交付链路不依赖任何客户端专属工具。

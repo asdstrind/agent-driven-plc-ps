@@ -1,3 +1,5 @@
+**简体中文** · [English](compat-VirtualIO-PS16.en.md)　 · 　[PS16 适配](compat-README.md) · [首页](../../README.md) · [MCP 与 Skill](../../docs/credits.zh.md)
+
 # PS 16.0 虚拟 I/O 和 PLC
 
 ## 本机 MCP 工具

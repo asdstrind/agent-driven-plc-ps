@@ -10,7 +10,7 @@ This account groups related milestones from the project records. Some simulation
 
 On November 24 we started with a two-motor example on a CPU 1214C. The warehouse retained its own S7-1500 configuration. The first access problem was mundane. Group membership had changed but the current user session still lacked the Openness permission. Signing in again and retrying the same project isolated the cause.
 
-The [two-motor example](../agents/tia-portal-v16/examples/two-motor/workflow.md) became the first repeatable procedure. In a separate copy the agent prepared tags, generated LAD XML and SCL, imported blocks, compiled, exported and inspected them. Checking the power rail and TON timer ET pins caught structural errors before import. [PortalOffline.cs](../agents/tia-portal-v16/scripts/PortalOffline.cs) provided native operations for watch and force tables. The handover included steps and expected values for a human running PLCSIM.
+The [two-motor example](../agents/tia-portal-v16/examples/two-motor/workflow.en.md) became the first repeatable procedure. In a separate copy the agent prepared tags, generated LAD XML and SCL, imported blocks, compiled, exported and inspected them. Checking the power rail and TON timer ET pins caught structural errors before import. [PortalOffline.cs](../agents/tia-portal-v16/scripts/PortalOffline.cs) provided native operations for watch and force tables. The handover included steps and expected values for a human running PLCSIM.
 
 | Question | Agent action | Evidence to look for |
 | --- | --- | --- |

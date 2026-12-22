@@ -65,8 +65,8 @@ git -C ../PDPS_TxTools-review switch --detach 8952c5dd9facf4dd538bcd610a0ef7f2c0
 git -C ../PDPS_TxTools-review apply --check - < agents/ps16/ps16-mcp-compat.patch
 ```
 
-To apply, run `git apply` with the patch's absolute path from the upstream checkout. Check workspace paths in the [compatibility guide](../agents/ps16/compat-README.md). The [tool list](../agents/ps16/compat-TOOLS.zh-CN.md) and [virtual I/O notes](../agents/ps16/compat-VirtualIO-PS16.md) identify profile and persistence limits.
+To apply, run `git apply` with the patch's absolute path from the upstream checkout. Check workspace paths in the [compatibility guide](../agents/ps16/compat-README.en.md). The [tool list](../agents/ps16/compat-TOOLS.en.md) and [virtual I/O notes](../agents/ps16/compat-VirtualIO-PS16.en.md) identify profile and persistence limits.
 
 ## 5 · PLC project review
 
-The [project skill](../agents/tia-portal-v16/SKILL.md) and [native helpers](../agents/openness) retain V16 workstation conventions. Review `D:\PLC` and other local paths, the v3.3.0 Workbench location and TIA instance identity before inspecting a working copy. Native compilation, PLCSIM operation, PS loopback and field commissioning establish different things. This guide covers review and simulation only.
+The [project skill](../agents/tia-portal-v16/SKILL.en.md) and [native helpers](../agents/openness) retain V16 workstation conventions. Review `D:\PLC` and other local paths, the v3.3.0 Workbench location and TIA instance identity before inspecting a working copy. Native compilation, PLCSIM operation, PS loopback and field commissioning establish different things. This guide covers review and simulation only.

@@ -1,3 +1,5 @@
+**简体中文** · [English](dsh-loading.en.md)　 · 　[TIA V16 Skill](../SKILL.md)
+
 # 多客户端 Skill 加载与共用规范
 
 本机只维护**唯一 Skill 源目录**：`D:\PLC\skills\tia-portal-v16`。  

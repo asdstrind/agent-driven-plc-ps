@@ -17,6 +17,8 @@ The operator identified these exact working copies. The field study and the loca
 
 The AP16 file is only the project entry. The standard ZIP preserves 89 files, empty directories and the project databases. An older TIA ZAP archive and a same-named PSZ in the delivery folder differed from the working copies. Neither was selected for this field snapshot.
 
+[Model, signals and control logic](../src/plc/control.en.md) · [Signal table](../src/plc/PLC_PS_26点.csv) · [Station calibration](../src/plc/16库位与两端标定.csv)
+
 ## SHA-256
 
 - `Stage40_Twin.zip`  

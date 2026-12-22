@@ -1,3 +1,5 @@
+**简体中文** · [English](verification.en.md)　 · 　[TIA V16 Skill](../SKILL.md)
+
 # 离线验收标准与标准化人工 PLCSIM 仿真交付
 
 本文件定义本机通用 PLC Agent Skill 的默认验收与交付口径。只有直接观测的编译器回执、保存重开读回与导出校验才能记为离线通过（E1/E2/E3）；只有人工或受控桌面在真实 PLCSIM 中观测的在线读值才能记为仿真通过（E4）。

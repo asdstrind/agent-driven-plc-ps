@@ -1,3 +1,5 @@
+**简体中文** · [English](commands.en.md)　 · 　[TIA V16 Skill](../SKILL.md)
+
 # 本机命令、通用参数与排障
 
 在 PowerShell 中从 `D:\PLC` 运行。需要本机 Python 3.13+、.NET Framework x64 `csc.exe` 和已部署的 Workbench。所有 CLI 均通过 STDIO 直连本地服务，不依赖聊天记录或客户端内置 MCP 配置，也不依赖 Node / `@oai/sky`。脚本不会安装软件、修改许可证、启动虚拟 CPU 或连接真实 PLC。

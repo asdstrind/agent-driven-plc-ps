@@ -32,6 +32,8 @@ Codex 作为开发客户端参与资料阅读、程序与测试生成、工具�
 
 ## 我们在 PS 侧增加了什么
 
+[适配说明](../agents/ps16/compat-README.md) · [71 项工具与权限](../agents/ps16/compat-TOOLS.zh-CN.md) · [虚拟 I/O](../agents/ps16/compat-VirtualIO-PS16.md)
+
 [兼容补丁](../agents/ps16/ps16-mcp-compat.patch) 针对上游 `8952c5d`。早期本地基线 `1326ae2` 可发现 5 项，4 项默认只读。扩展版本 `0a946e5` 可发现 71 项，24 项在日常只读配置中开放，其余 47 项由独立编辑配置提供。**66 是两个本地 PS16 目录的差值**。仓储项目未发现另一份独立 PS Skill。
 
 | 模块 | 工具数 | 只读 | 仓储日志里的例子 |

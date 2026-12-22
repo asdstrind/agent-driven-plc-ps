@@ -1,3 +1,5 @@
+**简体中文** · [English](workflow.en.md)　 · 　[TIA V16 Skill](../../SKILL.md)
+
 # 双电机顺控示例
 
 本示例与 `D:\PLC\test_projects\PLC_Functional_Test_V16\PLC_Functional_Test_V16.ap16` 的实际验证一致。主块 Main (OB1) 每扫描先调用 LAD FB_Sequence (FB110)，实例为 DB_Sequence，再调用 SCL FC_Diagnostics；诊断写全局 DB_Diagnostics；`Functional_IO` 表映射 8 个输入和 2 个输出。

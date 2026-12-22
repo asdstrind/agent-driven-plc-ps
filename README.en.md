@@ -42,7 +42,7 @@ Open order 1 in [routes.csv](evidence/loopback/routes.csv) and steps 0–13 in [
 
 | Milestone | Engineering question | Inspect |
 | --- | --- | --- |
-| Connect the tools | Can the agent import, compile and read back a small two-motor project? | [TIA skill](agents/tia-portal-v16/SKILL.md) · [Example](agents/tia-portal-v16/examples/two-motor/workflow.md) |
+| Connect the tools | Can the agent import, compile and read back a small two-motor project? | [TIA skill](agents/tia-portal-v16/SKILL.en.md) · [Example](agents/tia-portal-v16/examples/two-motor/workflow.en.md) |
 | Reconstruct the cell | How do the reference project, video and three positioning axes agree? | [Openness helpers](agents/openness) · [Station calibration](src/plc/16库位与两端标定.csv) |
 | Adapt PS16 | Can we observe poses, move joints, test collisions and map signals? | [Compatibility patch](agents/ps16/ps16-mcp-compat.patch) · [Tool catalog](evidence/mcp/ps16.csv) |
 | Stage37 | Why did enabling fail on site after a clean compile? | [Manual HMI generator](development/stage37/hmi37.py) |
@@ -62,8 +62,8 @@ Open order 1 in [routes.csv](evidence/loopback/routes.csv) and steps 0–13 in [
 
 | Starting point | Project contribution |
 | --- | --- |
-| [Automation Engineering Workbench v3.3.0](https://github.com/asckye/automation-engineering-workbench/tree/v3.3.0) | The [`tia-portal-v16` project skill](agents/tia-portal-v16/SKILL.md) with 11 scripts, six references, three templates and an example, plus five Openness utilities |
-| [PDPS_TxTools](https://github.com/ShuiYinMaster/PDPS_TxTools/tree/8952c5dd9facf4dd538bcd610a0ef7f2c01b596a) | [`ps16-mcp-compat`](agents/ps16/compat-README.md) host and bridge changes. Discovery grew from 5 to 71 tools across two local revisions. The routine read-only profile exposes 24. |
+| [Automation Engineering Workbench v3.3.0](https://github.com/asckye/automation-engineering-workbench/tree/v3.3.0) | The [`tia-portal-v16` project skill](agents/tia-portal-v16/SKILL.en.md) with 11 scripts, six references, three templates and an example, plus five Openness utilities |
+| [PDPS_TxTools](https://github.com/ShuiYinMaster/PDPS_TxTools/tree/8952c5dd9facf4dd538bcd610a0ef7f2c01b596a) | [`ps16-mcp-compat`](agents/ps16/compat-README.en.md) host and bridge changes. Discovery grew from 5 to 71 tools across two local revisions. The routine read-only profile exposes 24. |
 | Native PLC and PS execution | [26-signal contract](src/plc/PLC_PS_26点.csv), axis mapping, belts, virtual transfers, a local test server and trace verification |
 
 [Attribution and call counts](docs/credits.en.md) separate the upstream assets, observed calls and project additions.

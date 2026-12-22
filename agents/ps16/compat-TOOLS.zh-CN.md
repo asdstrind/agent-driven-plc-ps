@@ -1,3 +1,5 @@
+**简体中文** · [English](compat-TOOLS.en.md)　 · 　[PS16 适配](compat-README.md) · [首页](../../README.md) · [MCP 与 Skill](../../docs/credits.zh.md)
+
 # PS 16.0 MCP 工具清单
 
 实际 Codex App Server 从隔离编辑实例发现 71 项工具，其中 24 项在只读模式可见。参数类型、范围及附加约束由各工具的 MCP JSON Schema 提供。

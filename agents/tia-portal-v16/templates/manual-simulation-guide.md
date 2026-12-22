@@ -1,3 +1,5 @@
+**简体中文** · [English](manual-simulation-guide.en.md)　 · 　[TIA V16 Skill](../SKILL.md)
+
 # 人工 S7-PLCSIM V16 仿真操作指南（模板）
 
 > 本模板由 `scripts/handover_pack.py` 根据具体工程配置和变量映射自动填充生成。禁止连接真实 PLC 或使用物理网卡。

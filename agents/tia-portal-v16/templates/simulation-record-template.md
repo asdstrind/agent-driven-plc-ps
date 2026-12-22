@@ -1,3 +1,5 @@
+**简体中文** · [English](simulation-record-template.en.md)　 · 　[TIA V16 Skill](../SKILL.md)
+
 # 人工 PLCSIM 仿真结果记录模板
 
 - 工程：`<工程名称>`
