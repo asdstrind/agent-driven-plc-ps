@@ -1,4 +1,4 @@
-**简体中文** · [English](README.en.md)　　[开发全记录](docs/development.zh.md) · [MCP 与 Skill](docs/credits.zh.md) · [影像馆](docs/gallery.md) · [终版工程](projects/README.md) · [MIT 许可范围](LICENSING.md)
+**简体中文** · [English](README.en.md)　 · 　[开发全记录](docs/development.zh.md) · [MCP 与 Skill](docs/credits.zh.md) · [影像馆](docs/gallery.md) · [终版工程](projects/README.md) · [复验与构建](docs/reproduce.md) · [许可范围](LICENSING.md)
 
 # 完全基于 Agent 的 PLC 与 Process Simulate 开发
 
@@ -41,7 +41,7 @@ PS 在第 3 步抓取，第 9 步释放。上表的截图记录的是动作后�
 
 | 开发节点 | 这一步解决的具体问题 | 工程证据 |
 | --- | --- | --- |
-| 工具接通 | 双电机小工程跑完导入、编译、回读，再换成仓储硬件 | [TIA Skill](agents/tia-portal-v16/SKILL.md) · [双电机例子](agents/tia-portal-v16/examples/two-motor) |
+| 工具接通 | 双电机小工程跑完导入、编译、回读，再换成仓储硬件 | [TIA Skill](agents/tia-portal-v16/SKILL.md) · [双电机例子](agents/tia-portal-v16/examples/two-motor/workflow.md) |
 | 还原设备 | 比对教师工程与视频，恢复三轴连续定位，逐一确认坐标方向 | [Openness 辅助程序](agents/openness) · [工位标定](src/plc/16库位与两端标定.csv) |
 | PS16 适配 | 读场景、设关节、查碰撞、验证信号，分开记录“跑完”和“通过” | [兼容补丁](agents/ps16/ps16-mcp-compat.patch) · [工具目录](evidence/mcp/ps16.csv) |
 | Stage37 | 解决编译成功却无法使能的问题，恢复六向点动、置零与读数 | [手动页生成](development/stage37/hmi37.py) |
@@ -61,8 +61,8 @@ PS 在第 3 步抓取，第 9 步释放。上表的截图记录的是动作后�
 
 | 基础 | 本项目增加的内容 |
 | --- | --- |
-| [Automation Engineering Workbench v3.3.0](https://github.com/asckye/automation-engineering-workbench/tree/v3.3.0) | [`tia-portal-v16`](agents/tia-portal-v16) 项目级 Skill，配套 11 个脚本、6 份参考文档、3 个模板、1 套示例，另有 5 个 Openness 辅助程序 |
-| [PDPS_TxTools](https://github.com/ShuiYinMaster/PDPS_TxTools/tree/8952c5dd9facf4dd538bcd610a0ef7f2c01b596a) | [`ps16-mcp-compat`](agents/ps16) 兼容层与桥接改动。本地两版可发现工具从 5 项增至 71 项，其中 24 项用于日常只读配置 |
+| [Automation Engineering Workbench v3.3.0](https://github.com/asckye/automation-engineering-workbench/tree/v3.3.0) | [`tia-portal-v16`](agents/tia-portal-v16/SKILL.md) 项目级 Skill，配套 11 个脚本、6 份参考文档、3 个模板、1 套示例，另有 5 个 Openness 辅助程序 |
+| [PDPS_TxTools](https://github.com/ShuiYinMaster/PDPS_TxTools/tree/8952c5dd9facf4dd538bcd610a0ef7f2c01b596a) | [`ps16-mcp-compat`](agents/ps16/compat-README.md) 兼容层与桥接改动。本地两版可发现工具从 5 项增至 71 项，其中 24 项用于日常只读配置 |
 | PLC 与 PS 原生运行环境 | [26 点契约](src/plc/PLC_PS_26点.csv)、三轴映射、双带、虚拟取放、回环服务器、逐单复核工具 |
 
 [完整归属、上游 Skill 链接和请求统计](docs/credits.zh.md) 中单列了上游参考资料、实际调用日志与本地扩展。没有把上游的工具数算作本项目的新增数量。

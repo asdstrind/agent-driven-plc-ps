@@ -1,4 +1,4 @@
-[中文首页](../README.md) · [English](credits.en.md) · [开发全记录](development.zh.md)
+**简体中文** · [English](credits.en.md)　 · 　[首页](../README.md) · [开发全记录](development.zh.md) · [影像馆](gallery.md) · [终版工程](../projects/README.md) · [复验与构建](reproduce.md) · [许可范围](../LICENSING.md)
 
 # MCP、Skill 与本项目的改动
 
@@ -25,7 +25,7 @@ Codex 作为开发客户端参与资料阅读、程序与测试生成、工具�
 | [plc_workbench.py](../agents/tia-portal-v16/scripts/plc_workbench.py)、[aew_rpc.py](../agents/tia-portal-v16/scripts/aew_rpc.py)、[stable_session.py](../agents/tia-portal-v16/scripts/stable_session.py) | 统一 STDIO 调用、PID 与路径确认、标签、导入、编译与回读 |
 | [lad_builder.py](../agents/tia-portal-v16/scripts/lad_builder.py)、[validate_lad.py](../agents/tia-portal-v16/scripts/validate_lad.py) | 生成可复用 LAD 片段，先检查结构和接口 |
 | [PortalOffline.cs](../agents/tia-portal-v16/scripts/PortalOffline.cs)、[Openness 工具](../agents/openness) | 对接原生硬件与监视表、强制表导入导出，检查组态、运动轴和版本接口 |
-| [交付打包](../agents/tia-portal-v16/scripts/handover_pack.py)、[联仿计划](../agents/tia-portal-v16/scripts/plcsim_plan.py)、[模板](../agents/tia-portal-v16/templates) | 把需要人工执行的步骤、预期值和留证方式交给操作者 |
+| [交付打包](../agents/tia-portal-v16/scripts/handover_pack.py)、[联仿计划](../agents/tia-portal-v16/scripts/plcsim_plan.py)、[模板](../agents/tia-portal-v16/templates/manual-simulation-guide.md) | 把需要人工执行的步骤、预期值和留证方式交给操作者 |
 | [自检](../agents/tia-portal-v16/scripts/skill_selfcheck.py)、[发现检查](../agents/tia-portal-v16/scripts/check_codex_discovery.py) | 核对依赖和工具可见性。`plcsim_sky.mjs` 是可选客户端适配 |
 
 历史脚本包含原工作站的目录约定与中文对象名。仓库摘选 [Stage37–40 开发脚本](../development)，便于追溯生成与检查细节。部分脚本依赖早期阶段的本机中间文件，不能从空目录一键重建全部四十个阶段。

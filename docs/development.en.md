@@ -1,4 +1,4 @@
-[English home](../README.en.md) · [简体中文](development.zh.md) · [Tool provenance](credits.en.md) · [Reproduction](reproduce.md)
+[简体中文](development.zh.md) · **English**　 · 　[Home](../README.en.md) · [MCP & skills](credits.en.md) · [Gallery](gallery.en.md) · [Projects](../projects/README.en.md) · [Reproduction](reproduce.en.md) · [Licensing](../LICENSING.en.md)
 
 # Following a pallet from the first build to commissioning
 
@@ -99,7 +99,7 @@ PLC X, Y, Z map to PS j1, j3, j2 in that order. The [calibration table](../src/p
 | 8–10 | Extend, lower, release and retract | Step 8 aligns. Release waits for the low point |
 | 11–13 | Return both axes and end the order | Empty fork, correct pallet at FF01 and complete events |
 
-[![Recorded order 1](../media/order-en.gif)](../replay.html)
+[![Recorded order 1](../media/order-en.gif)](../replay.html#en)
 
 *The preview displays each of 14 sampled steps for the same duration. The original test used simulated input at 22×. The preview does not represent machine cycle time.*
 
@@ -120,4 +120,4 @@ The model has four movable pallets. To cover every slot, the test stages an avai
 
 The operator identified the final projects by their working paths. The [TIA directory](../projects/plc/Stage40_Twin.zip) and [field PS study](../projects/ps/Warehouse40_PLC.psz) are archived separately from the [loopback study](../src/ps16/Warehouse40.psz). During packaging we rebuilt the extension and recomputed the recorded results offline. We did not deploy to the PLC or operate the cell.
 
-[Home](../README.en.md) · [Gallery](gallery.md) · [Attribution](credits.en.md) · [Reproduce](reproduce.md)
+[Home](../README.en.md) · [Gallery](gallery.en.md) · [Attribution](credits.en.md) · [Reproduce](reproduce.en.md)

@@ -1,4 +1,4 @@
-[中文首页](../README.md)　·　[English](development.en.md)　·　[工具归属](credits.zh.md)　·　[验证方法](reproduce.md)
+**简体中文** · [English](development.en.md)　 · 　[首页](../README.md) · [MCP 与 Skill](credits.zh.md) · [影像馆](gallery.md) · [终版工程](../projects/README.md) · [复验与构建](reproduce.md) · [许可范围](../LICENSING.md)
 
 # 一只托盘背后的开发过程
 

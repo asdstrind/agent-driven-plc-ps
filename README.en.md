@@ -1,4 +1,4 @@
-[简体中文](README.md) · **English**　　[Development log](docs/development.en.md) · [MCP & skills](docs/credits.en.md) · [Gallery](docs/gallery.md) · [Field projects](projects/README.md) · [MIT license scope](LICENSING.md#license-scope)
+[简体中文](README.md) · **English**　 · 　[Development](docs/development.en.md) · [MCP & skills](docs/credits.en.md) · [Gallery](docs/gallery.en.md) · [Projects](projects/README.en.md) · [Reproduction](docs/reproduce.en.md) · [Licensing](LICENSING.en.md)
 
 # Fully agent-driven PLC and Process Simulate development
 
@@ -8,7 +8,7 @@
 | --- | --- |
 | [![PS on the left and the stacker crane travelling along the rail on the right](media/field/side.gif)](media/field/side.mp4) | [![The fork descends above a laptop displaying the PS model](media/field/front.gif)](media/field/front.mp4) |
 
-*On-site commissioning at 8× speed. Click either preview for the full silent recording at normal speed. The [gallery](docs/gallery.md) has timestamps and simulation views.*
+*On-site commissioning at 8× speed. Click either preview for the full silent recording at normal speed. The [gallery](docs/gallery.en.md) has timestamps and simulation views.*
 
 | Control | Digital twin | Interface | Local verification |
 | --- | --- | --- | --- |
@@ -33,15 +33,15 @@ PS picked the pallet at step 3 and released it at step 9. The captures above sho
 
 Open order 1 in [routes.csv](evidence/loopback/routes.csv) and steps 0–13 in [positions.csv](evidence/loopback/positions.csv). The pick occurs at X, Y, Z = 265, 5, 545 mm. Z rises to 560 mm and the fork retracts before the carriage travels. At FF01 the fork lowers 15 mm and releases `YL_2`. The 0.0002 mm placement discrepancy is a virtual measurement. It says nothing about machine precision.
 
-[![Open the interactive offline order viewer](media/order-en.gif)](replay.html)
+[![Open the interactive offline order viewer](media/order-en.gif)](replay.html#en)
 
-*The 14 recorded steps of order 1. [Download the offline viewer](replay.html) to inspect the other 31 orders.*
+*The 14 recorded steps of order 1. [Download the offline viewer](replay.html#en) to inspect the other 31 orders.*
 
 ## From the first build to commissioning
 
 | Milestone | Engineering question | Inspect |
 | --- | --- | --- |
-| Connect the tools | Can the agent import, compile and read back a small two-motor project? | [TIA skill](agents/tia-portal-v16/SKILL.md) · [Example](agents/tia-portal-v16/examples/two-motor) |
+| Connect the tools | Can the agent import, compile and read back a small two-motor project? | [TIA skill](agents/tia-portal-v16/SKILL.md) · [Example](agents/tia-portal-v16/examples/two-motor/workflow.md) |
 | Reconstruct the cell | How do the reference project, video and three positioning axes agree? | [Openness helpers](agents/openness) · [Station calibration](src/plc/16库位与两端标定.csv) |
 | Adapt PS16 | Can we observe poses, move joints, test collisions and map signals? | [Compatibility patch](agents/ps16/ps16-mcp-compat.patch) · [Tool catalog](evidence/mcp/ps16.csv) |
 | Stage37 | Why did enabling fail on site after a clean compile? | [Manual HMI generator](development/stage37/hmi37.py) |
@@ -61,8 +61,8 @@ Open order 1 in [routes.csv](evidence/loopback/routes.csv) and steps 0–13 in [
 
 | Starting point | Project contribution |
 | --- | --- |
-| [Automation Engineering Workbench v3.3.0](https://github.com/asckye/automation-engineering-workbench/tree/v3.3.0) | The [`tia-portal-v16` project skill](agents/tia-portal-v16) with 11 scripts, six references, three templates and an example, plus five Openness utilities |
-| [PDPS_TxTools](https://github.com/ShuiYinMaster/PDPS_TxTools/tree/8952c5dd9facf4dd538bcd610a0ef7f2c01b596a) | [`ps16-mcp-compat`](agents/ps16) host and bridge changes. Discovery grew from 5 to 71 tools across two local revisions. The routine read-only profile exposes 24. |
+| [Automation Engineering Workbench v3.3.0](https://github.com/asckye/automation-engineering-workbench/tree/v3.3.0) | The [`tia-portal-v16` project skill](agents/tia-portal-v16/SKILL.md) with 11 scripts, six references, three templates and an example, plus five Openness utilities |
+| [PDPS_TxTools](https://github.com/ShuiYinMaster/PDPS_TxTools/tree/8952c5dd9facf4dd538bcd610a0ef7f2c01b596a) | [`ps16-mcp-compat`](agents/ps16/compat-README.md) host and bridge changes. Discovery grew from 5 to 71 tools across two local revisions. The routine read-only profile exposes 24. |
 | Native PLC and PS execution | [26-signal contract](src/plc/PLC_PS_26点.csv), axis mapping, belts, virtual transfers, a local test server and trace verification |
 
 [Attribution and call counts](docs/credits.en.md) separate the upstream assets, observed calls and project additions.
@@ -70,8 +70,8 @@ Open order 1 in [routes.csv](evidence/loopback/routes.csv) and steps 0–13 in [
 ## Download and check
 
 - **[Field PLC · Stage40_Twin.zip](projects/plc/Stage40_Twin.zip)**　Extract the complete archive and open `Stage40_Twin/Stage40_Twin.ap16`. The archive preserves 89 files and the project tree.
-- **[Field PS · Warehouse40_PLC.psz](projects/ps/Warehouse40_PLC.psz)**　Download the original study. [Project notes and checksums](projects/README.md) also identify the separate loopback study.
-- **[Interactive offline replay](replay.html)**　Download the HTML file and open it locally. Switch languages, choose a slot and direction, then scrub the recorded steps to compare simulated PLC positions and measured PS joints. No device connection.
+- **[Field PS · Warehouse40_PLC.psz](projects/ps/Warehouse40_PLC.psz)**　Download the original study. [Project notes and checksums](projects/README.en.md) also identify the separate loopback study.
+- **[Interactive offline replay](replay.html#en)**　Download the HTML file and open it locally. Switch languages, choose a slot and direction, then scrub the recorded steps to compare simulated PLC positions and measured PS joints. No device connection.
 
 Run this command from the repository root with Python 3.10 or newer. It verifies the two field artifacts and regenerates five tables from the [sanitized loopback traces](evidence/loopback/recording.zip). No Siemens software is needed for this check.
 
@@ -79,10 +79,10 @@ Run this command from the repository root with Python 3.10 or newer. It verifies
 python verify.py
 ```
 
-[Reproduction and build notes](docs/reproduce.md) · [More images, GIFs and videos](docs/gallery.md) · [Scope and attribution](docs/credits.en.md)
+[Reproduction and build notes](docs/reproduce.en.md) · [More images, GIFs and videos](docs/gallery.en.md) · [Scope and attribution](docs/credits.en.md)
 
 This is a private release candidate. The field artifacts contain device configuration. A qualified lab operator must review the cell and safety conditions before use. Course materials, teammate assets and site-specific data still need review before publication.
 
 ## License
 
-The project's original code and documentation text use the [MIT License](LICENSE). Upstream MCP servers, skills and dependencies retain their own terms and credits. Native PLC and PS projects, teammate models, test data and media require separate permission. See [license scope](LICENSING.md#license-scope).
+The project's original code and documentation text use the [MIT License](LICENSE). Upstream MCP servers, skills and dependencies retain their own terms and credits. Native PLC and PS projects, teammate models, test data and media require separate permission. See [license scope](LICENSING.en.md).
