@@ -1,0 +1,67 @@
+﻿FUNCTION "传送带控制" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+VAR_TEMP
+    leavePage, ok : Bool;
+    fKey, rKey, stopKey, wasF, wasR, startEdge : Bool;
+END_VAR
+BEGIN
+// 只使用已有急停输入 I0.1，高为释放。返回键送一次清除请求。没有轴或模式条件。
+#leavePage := "外围接口".LeaveReq;
+#ok := "急停按钮" AND NOT #leavePage;
+
+// 出库 FF01。运行保持，停带优先。直接按反方向只停，待松开并确认停稳后重新按。
+// 本拍同时采样旧状态，避免先撤正转、再在同拍接通反转。
+#fKey := "外围接口".FF01FwdKey;
+#rKey := "外围接口".FF01RevKey;
+#stopKey := "外围接口".FF01StopKey;
+#wasF := "外围接口".FF01Fwd;
+#wasR := "外围接口".FF01Rev;
+#startEdge := "外围接口".FF01Released AND NOT #wasF AND NOT #wasR;
+"外围接口".FF01Fwd := #ok AND NOT #stopKey AND NOT #rKey AND NOT #wasR
+    AND (#wasF OR (#startEdge AND #fKey));
+"外围接口".FF01Rev := #ok AND NOT #stopKey AND NOT #fKey AND NOT #wasF
+    AND (#wasR OR (#startEdge AND #rKey));
+"外围接口".FF01Released := #ok AND NOT (#fKey OR #rKey OR #stopKey);
+"FF01正转" := "外围接口".FF01Fwd;
+"FF01反转" := "外围接口".FF01Rev;
+
+// 面板只显示方向命令。
+IF "外围接口".FF01Fwd THEN
+    "外围接口".FF01Text := WSTRING#'正转';
+ELSIF "外围接口".FF01Rev THEN
+    "外围接口".FF01Text := WSTRING#'反转';
+ELSE
+    "外围接口".FF01Text := WSTRING#'停止';
+END_IF;
+
+// 入库 FF05。运行保持，停带优先。直接按反方向只停，待松开并确认停稳后重新按。
+// 本拍同时采样旧状态，避免先撤正转、再在同拍接通反转。
+#fKey := "外围接口".FF05FwdKey;
+#rKey := "外围接口".FF05RevKey;
+#stopKey := "外围接口".FF05StopKey;
+#wasF := "外围接口".FF05Fwd;
+#wasR := "外围接口".FF05Rev;
+#startEdge := "外围接口".FF05Released AND NOT #wasF AND NOT #wasR;
+"外围接口".FF05Fwd := #ok AND NOT #stopKey AND NOT #rKey AND NOT #wasR
+    AND (#wasF OR (#startEdge AND #fKey));
+"外围接口".FF05Rev := #ok AND NOT #stopKey AND NOT #fKey AND NOT #wasF
+    AND (#wasR OR (#startEdge AND #rKey));
+"外围接口".FF05Released := #ok AND NOT (#fKey OR #rKey OR #stopKey);
+"FF05正转" := "外围接口".FF05Fwd;
+"FF05反转" := "外围接口".FF05Rev;
+
+// 面板只显示方向命令。
+IF "外围接口".FF05Fwd THEN
+    "外围接口".FF05Text := WSTRING#'正转';
+ELSIF "外围接口".FF05Rev THEN
+    "外围接口".FF05Text := WSTRING#'反转';
+ELSE
+    "外围接口".FF05Text := WSTRING#'停止';
+END_IF;
+
+// 面板返回键只置位，PLC 见到后复位。通信中断时不假定已收到返回或停止。
+IF #leavePage THEN
+    "外围接口".LeaveReq := FALSE;
+END_IF;
+END_FUNCTION

@@ -1,0 +1,117 @@
+﻿FUNCTION "虚实联调" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 4.0
+VAR_TEMP
+    x, y, z, rightX, lowZ, bias, pickX, pickZ, dropX, dropZ : LReal;
+    valid, useFork : Bool;
+END_VAR
+BEGIN
+// 每拍在控制程序之后执行。只向 PS 变量表发布，不读回传，不写轴或现场输出。
+#x := "xaxis".ActualPosition;
+#y := "yaxis".ActualPosition;
+#z := "zaxis".ActualPosition;
+"PlcPosX" := LREAL_TO_REAL(#x);
+"PlcPosY" := LREAL_TO_REAL(#y);
+"PlcPosZ" := LREAL_TO_REAL(#z);
+"EnableX" := "手动状态".XEnabled;
+"EnableY" := "手动状态".YEnabled;
+"EnableZ" := "手动状态".ZEnabled;
+
+// 标定点之间连续插值，手动、自动、停轴共用。各站低位至上方 15 mm 保持 1:1。
+// 最右列的平台、S12 和其他货架有小量差异。修正量在相邻层之间平滑过渡。
+IF #z <= 15.0 THEN
+    #rightX := 846.0;
+ELSIF #z < 154.0 THEN
+    #rightX := 846.0 - 1.39 * (#z - 15.0) / 139.0;
+ELSIF #z <= 169.0 THEN
+    #rightX := 844.61;
+ELSIF #z < 285.0 THEN
+    #rightX := 844.61 + (#z - 169.0) / 116.0;
+ELSIF #z <= 300.0 THEN
+    #rightX := 845.61;
+ELSIF #z < 415.9 THEN
+    #rightX := 845.61 - (#z - 300.0) / 115.9;
+ELSE
+    #rightX := 844.61;
+END_IF;
+IF #x <= 265.0 THEN
+    "TargetPosX" := LREAL_TO_REAL(10.0 + #x * 264.18 / 265.0);
+    #lowZ := 162.4622;
+ELSIF #x <= 568.0 THEN
+    "TargetPosX" := LREAL_TO_REAL(274.18 + (#x - 265.0) * 305.67 / 303.0);
+    #lowZ := 162.4622 + (#x - 265.0) * 2.17725 / 303.0;
+ELSE
+    "TargetPosX" := LREAL_TO_REAL(579.85 + (#x - 568.0) * (#rightX - 579.85) / 267.0);
+    #lowZ := 162.4622 + MAX(IN1 := 0.0, IN2 := 835.0 - #x) * 2.17725 / 267.0;
+END_IF;
+// S15 承载面单独校准。输出为 j2 的机械局部坐标，平台处偏置 10.502 mm。
+IF #z <= 15.0 THEN
+    #bias := 10.502;
+ELSIF #z < 154.0 THEN
+    #bias := 10.502 + (#lowZ - 154.0 - 10.502) * (#z - 15.0) / 139.0;
+ELSIF #z <= 169.0 THEN
+    #bias := #lowZ - 154.0;
+ELSIF #z < 285.0 THEN
+    #bias := #lowZ - 154.0 + (7.4622 - (#lowZ - 154.0)) * (#z - 169.0) / 116.0;
+ELSIF #z <= 300.0 THEN
+    #bias := 7.4622;
+ELSIF #z < 415.9 THEN
+    #bias := 7.4622 + (7.01215 - 7.4622) * (#z - 300.0) / 115.9;
+ELSIF #z <= 430.9 THEN
+    #bias := 7.01215;
+ELSIF #z < 545.0 THEN
+    #bias := 7.01215 + (10.1022 - 7.01215) * (#z - 430.9) / 114.1;
+ELSE
+    #bias := 10.1022;
+END_IF;
+"TargetPosZ" := LREAL_TO_REAL(#z + #bias);
+// 货叉 j3 与 TO 实位使用同一个毫米值。禁止按货架深度放大。
+"TargetPosY" := "PlcPosY";
+
+// 只在控制程序已受理时记一次编号，连续同库位也可区分。
+IF "自动任务".InInit OR "自动任务".OutInit THEN
+    IF ("JobId" >= 2000000000) OR ("JobId" < 0) THEN
+        "JobId" := 1;
+    ELSE
+        "JobId" := "JobId" + 1;
+    END_IF;
+END_IF;
+"JobKind" := "自动任务".Kind;
+"JobSlot" := "自动任务".Slot;
+"StepNo" := "自动任务".StepNo;
+"AutoRunning" := "自动任务".Running;
+"AutoStopping" := "自动任务".Stopping;
+#valid := "AutoRunning" AND NOT "AutoStopping" AND ("JobSlot" >= 1) AND ("JobSlot" <= 16)
+    AND (("JobKind" = 1) OR ("JobKind" = 2));
+IF "JobKind" = 1 THEN
+    #pickX := "自动任务".BeltX;
+    #pickZ := "自动任务".BeltZ;
+    #dropX := "自动任务".ShelfX;
+    #dropZ := "自动任务".ShelfZ;
+ELSE
+    #pickX := "自动任务".ShelfX;
+    #pickZ := "自动任务".ShelfZ;
+    #dropX := "自动任务".BeltX;
+    #dropZ := "自动任务".BeltZ;
+END_IF;
+#useFork := #valid AND (ABS(#y - 5.0) <= 0.20);
+// 3 伸到取料端再抓，4 抬升保持抓取窗口。5 缩回后由 PS 保持已选对象。
+"duiduoji_ToGrip" := #useFork AND (ABS(#x - #pickX) <= 0.5)
+    AND ((("StepNo" = 3) AND (ABS(#z - #pickZ) <= 0.5))
+      OR (("StepNo" = 4) AND (#z >= (#pickZ - 0.5)) AND (#z <= (#pickZ + 15.5))));
+// 8 伸出只对齐，不提前放。9 下降到低位才放，10 保持释放请求便于外部采样。
+"duiduoji_ToRelease" := #valid AND (ABS(#x - #dropX) <= 0.5) AND (ABS(#z - #dropZ) <= 0.2)
+    AND ((("StepNo" = 9) AND #useFork) OR (("StepNo" = 10) AND (#y >= -0.2) AND (#y <= 5.2)));
+
+// 四个方向命令直接取自 FC7，绝不把两方向合并成启动位。
+"FF01Fwd" := "外围接口".FF01Fwd;
+"FF01Rev" := "外围接口".FF01Rev;
+"FF05Fwd" := "外围接口".FF05Fwd;
+"FF05Rev" := "外围接口".FF05Rev;
+IF ("FrameId" >= 2000000000) OR ("FrameId" < 0) THEN
+    "FrameId" := 1;
+ELSE
+    "FrameId" := "FrameId" + 1;
+END_IF;
+END_FUNCTION
+

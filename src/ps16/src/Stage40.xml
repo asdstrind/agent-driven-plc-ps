@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TecnomatixConfigurationData>
+  <ConfigurationsSection>
+    <Configuration ID="newassembler" Name="newassembler">
+      <DotNetCommands>
+        <Assembly File="DotNetCommands\Warehouse40\Warehouse40.dll">
+          <DotNetCommand Namespace="Warehouse40" ClassName="Stage40Command" UniqueId="Warehouse40.Model" />
+        </Assembly>
+      </DotNetCommands>
+    </Configuration>
+  </ConfigurationsSection>
+</TecnomatixConfigurationData>

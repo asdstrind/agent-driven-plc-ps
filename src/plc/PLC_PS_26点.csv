@@ -1,0 +1,27 @@
+﻿变量名,PLC 地址,PLC 类型,PS 信号类型,PS Signal Name,方向,NodeId（导出）,命名空间 URI,AccessLevel,用途
+TargetPosX,%MD600,Real,Output (Q),"""TargetPosX""",PLC → PS,"ns=3;s=""TargetPosX""",http://www.siemens.com/simatic-s7-opcua,1,j1 右移。按实位和平台、各列标定换算
+TargetPosY,%MD604,Real,Output (Q),"""TargetPosY""",PLC → PS,"ns=3;s=""TargetPosY""",http://www.siemens.com/simatic-s7-opcua,1,j3 伸叉。Y 实位原值，毫米 1:1
+TargetPosZ,%MD608,Real,Output (Q),"""TargetPosZ""",PLC → PS,"ns=3;s=""TargetPosZ""",http://www.siemens.com/simatic-s7-opcua,1,j2 上升。按实位和各层标定换算，抬升 15 mm
+ActualPosX,%MD612,Real,Input (I),"""ActualPosX""",PS → PLC 诊断,"ns=3;s=""ActualPosX""",http://www.siemens.com/simatic-s7-opcua,3,PS j1 关节距离传感器实测 mm，仅诊断
+ActualPosY,%MD616,Real,Input (I),"""ActualPosY""",PS → PLC 诊断,"ns=3;s=""ActualPosY""",http://www.siemens.com/simatic-s7-opcua,3,PS j3 关节距离传感器实测 mm，仅诊断
+ActualPosZ,%MD620,Real,Input (I),"""ActualPosZ""",PS → PLC 诊断,"ns=3;s=""ActualPosZ""",http://www.siemens.com/simatic-s7-opcua,3,PS j2 关节距离传感器实测 mm，仅诊断
+EnableX,%M624.0,Bool,Output (Q),"""EnableX""",PLC → PS,"ns=3;s=""EnableX""",http://www.siemens.com/simatic-s7-opcua,1,手动状态.XEnabled，由 MC_POWER.Status 返回
+EnableY,%M624.1,Bool,Output (Q),"""EnableY""",PLC → PS,"ns=3;s=""EnableY""",http://www.siemens.com/simatic-s7-opcua,1,手动状态.YEnabled，由 MC_POWER.Status 返回
+EnableZ,%M624.2,Bool,Output (Q),"""EnableZ""",PLC → PS,"ns=3;s=""EnableZ""",http://www.siemens.com/simatic-s7-opcua,1,手动状态.ZEnabled，由 MC_POWER.Status 返回
+duiduoji_ToGrip,%M624.3,Bool,Output (Q),"""duiduoji_ToGrip""",PLC → PS,"ns=3;s=""duiduoji_ToGrip""",http://www.siemens.com/simatic-s7-opcua,1,取料站实位确认，步 3 末或步 4 抓取
+duiduoji_ToRelease,%M624.4,Bool,Output (Q),"""duiduoji_ToRelease""",PLC → PS,"ns=3;s=""duiduoji_ToRelease""",http://www.siemens.com/simatic-s7-opcua,1,放料站低位确认，步 9 末或步 10 释放
+AutoRunning,%M624.5,Bool,Output (Q),"""AutoRunning""",PLC → PS,"ns=3;s=""AutoRunning""",http://www.siemens.com/simatic-s7-opcua,1,已受理工单运行中
+AutoStopping,%M624.6,Bool,Output (Q),"""AutoStopping""",PLC → PS,"ns=3;s=""AutoStopping""",http://www.siemens.com/simatic-s7-opcua,1,原自动任务正在停轴
+PS_Y5,%M624.7,Bool,Input (I),"""PS_Y5""",PS → PLC 诊断,"ns=3;s=""PS_Y5""",http://www.siemens.com/simatic-s7-opcua,3,PS j3 关节读数在 5 mm 窗口，仅诊断
+FF01Fwd,%M625.0,Bool,Output (Q),"""FF01Fwd""",PLC → PS,"ns=3;s=""FF01Fwd""",http://www.siemens.com/simatic-s7-opcua,1,出库带正转 %Q2.0 方向命令
+FF01Rev,%M625.1,Bool,Output (Q),"""FF01Rev""",PLC → PS,"ns=3;s=""FF01Rev""",http://www.siemens.com/simatic-s7-opcua,1,出库带反转 %Q2.1 方向命令
+FF05Fwd,%M625.2,Bool,Output (Q),"""FF05Fwd""",PLC → PS,"ns=3;s=""FF05Fwd""",http://www.siemens.com/simatic-s7-opcua,1,入库带正转 %Q2.4 方向命令
+FF05Rev,%M625.3,Bool,Output (Q),"""FF05Rev""",PLC → PS,"ns=3;s=""FF05Rev""",http://www.siemens.com/simatic-s7-opcua,1,入库带反转 %Q2.5 方向命令
+PlcPosX,%MD628,Real,Output (Q),"""PlcPosX""",PLC → PS,"ns=3;s=""PlcPosX""",http://www.siemens.com/simatic-s7-opcua,1,xaxis.ActualPosition 原始实位，毫米
+PlcPosY,%MD632,Real,Output (Q),"""PlcPosY""",PLC → PS,"ns=3;s=""PlcPosY""",http://www.siemens.com/simatic-s7-opcua,1,yaxis.ActualPosition 原始实位，毫米
+PlcPosZ,%MD636,Real,Output (Q),"""PlcPosZ""",PLC → PS,"ns=3;s=""PlcPosZ""",http://www.siemens.com/simatic-s7-opcua,1,zaxis.ActualPosition 原始实位，毫米
+JobKind,%MD640,DInt,Output (Q),"""JobKind""",PLC → PS,"ns=3;s=""JobKind""",http://www.siemens.com/simatic-s7-opcua,1,自动任务.Kind，1 入库、2 出库
+JobSlot,%MD644,DInt,Output (Q),"""JobSlot""",PLC → PS,"ns=3;s=""JobSlot""",http://www.siemens.com/simatic-s7-opcua,1,自动任务.Slot，受理快照 1 至 16
+StepNo,%MD648,DInt,Output (Q),"""StepNo""",PLC → PS,"ns=3;s=""StepNo""",http://www.siemens.com/simatic-s7-opcua,1,自动任务.StepNo，1 至 12 运动，13 完成
+JobId,%MD652,DInt,Output (Q),"""JobId""",PLC → PS,"ns=3;s=""JobId""",http://www.siemens.com/simatic-s7-opcua,1,新工单序号，同库位重复发单也递增
+FrameId,%MD656,DInt,Output (Q),"""FrameId""",PLC → PS,"ns=3;s=""FrameId""",http://www.siemens.com/simatic-s7-opcua,1,每个 PLC 扫描递增，监视数据是否更新

@@ -1,0 +1,24 @@
+{
+  "verdict": "PASS",
+  "issues": [],
+  "mode": "all",
+  "factor": 22.0,
+  "samples": 8082,
+  "frames": 7027,
+  "events": {
+    "BELT": 12,
+    "JOB": 32,
+    "GRIP": 32,
+    "RELEASE": 32,
+    "STAGE_BEGIN": 16,
+    "STAGE_END": 16
+  },
+  "jobs": 32,
+  "stage_rows": 448,
+  "max_chip_offset_change_mm": 0.0,
+  "max_Y_mm": 5.0,
+  "max_Y_scale_error_mm": 0.0,
+  "signals_read": 22,
+  "signals_written": 4,
+  "Value_errors": {}
+}

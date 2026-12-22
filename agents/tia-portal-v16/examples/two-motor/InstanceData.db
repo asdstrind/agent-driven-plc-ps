@@ -1,0 +1,7 @@
+DATA_BLOCK "DB_Sequence"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+"FB_Sequence"
+BEGIN
+END_DATA_BLOCK

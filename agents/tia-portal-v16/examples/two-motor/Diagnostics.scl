@@ -1,0 +1,25 @@
+FUNCTION "FC_Diagnostics" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+BEGIN
+    "DB_Diagnostics".Count := "DB_Sequence".Count;
+    "DB_Diagnostics".DelayElapsed := "DB_Sequence".DelayElapsed;
+    "DB_Diagnostics".FaultLatched := "DB_Sequence".FaultLatched;
+    "DB_Diagnostics".BatchDone := "DB_Sequence".BatchDone;
+    "DB_Diagnostics".Running := "Motor1Cmd";
+    "DB_Diagnostics".Motor2Running := "Motor2Cmd";
+
+    IF "DB_Sequence".FaultLatched THEN
+        "DB_Diagnostics".StateCode := 90;
+    ELSIF "DB_Sequence".BatchDone THEN
+        "DB_Diagnostics".StateCode := 50;
+    ELSIF "Motor2Cmd" THEN
+        "DB_Diagnostics".StateCode := 30;
+    ELSIF "Motor1Cmd" AND "Motor1Feedback" THEN
+        "DB_Diagnostics".StateCode := 20;
+    ELSIF "Motor1Cmd" THEN
+        "DB_Diagnostics".StateCode := 10;
+    ELSE
+        "DB_Diagnostics".StateCode := 0;
+    END_IF;
+END_FUNCTION

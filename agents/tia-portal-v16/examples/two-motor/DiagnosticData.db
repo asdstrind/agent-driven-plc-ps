@@ -1,0 +1,14 @@
+DATA_BLOCK "DB_Diagnostics"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR
+      Count : Int;
+      DelayElapsed : Time;
+      FaultLatched : Bool;
+      BatchDone : Bool;
+      Running : Bool;
+      Motor2Running : Bool;
+      StateCode : Int;
+   END_VAR
+BEGIN
+END_DATA_BLOCK

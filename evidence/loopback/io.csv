@@ -1,0 +1,27 @@
+﻿操作,变量,采样数,Value 非 Good 数
+client_read,AutoRunning,7029,0
+client_read,AutoStopping,7029,0
+client_read,EnableX,7029,0
+client_read,EnableY,7029,0
+client_read,EnableZ,7029,0
+client_read,FF01Fwd,7029,0
+client_read,FF01Rev,7029,0
+client_read,FF05Fwd,7029,0
+client_read,FF05Rev,7029,0
+client_read,FrameId,7029,0
+client_read,JobId,7029,0
+client_read,JobKind,7029,0
+client_read,JobSlot,7029,0
+client_read,PlcPosX,7029,0
+client_read,PlcPosY,7029,0
+client_read,PlcPosZ,7029,0
+client_read,StepNo,7029,0
+client_read,TargetPosX,7029,0
+client_read,TargetPosY,7029,0
+client_read,TargetPosZ,7029,0
+client_read,duiduoji_ToGrip,7029,0
+client_read,duiduoji_ToRelease,7029,0
+client_write,ActualPosX,2120,0
+client_write,ActualPosY,712,0
+client_write,ActualPosZ,1650,0
+client_write,PS_Y5,131,0

@@ -1,0 +1,81 @@
+{
+  "project": {
+    "name": "Example_PLC_V16",
+    "ap16Path": "D:\\PLC\\test_projects\\Example_PLC_V16\\Example_PLC_V16.ap16",
+    "deviceName": "ControllerPLC",
+    "cpuOrderNumber": "OrderNumber:6ES7 214-1AG40-0XB0/V4.4",
+    "cpuDescription": "CPU 1214C DC/DC/DC V4.4",
+    "virtualIp": "192.168.0.1",
+    "simulationCompileEnabled": true
+  },
+  "compileReports": {
+    "softwareCompileJson": "",
+    "hardwareCompileLog": "",
+    "readbackInventoryJson": ""
+  },
+  "tags": [
+    {
+      "table": "Process_IO",
+      "name": "StartCmd",
+      "address": "%I0.0",
+      "dataType": "Bool",
+      "direction": "IN",
+      "displayFormat": "Bool",
+      "description": "Start command input"
+    },
+    {
+      "table": "Process_IO",
+      "name": "RunOut",
+      "address": "%Q0.0",
+      "dataType": "Bool",
+      "direction": "OUT",
+      "displayFormat": "Bool",
+      "description": "Actuator output"
+    },
+    {
+      "table": "DB_Status",
+      "name": "\"DB_Status\".StateCode",
+      "address": "DB1.DBW2",
+      "dataType": "Int",
+      "direction": "DB",
+      "displayFormat": "DEC_signed",
+      "description": "Diagnostics status code"
+    }
+  ],
+  "watchTable": {
+    "name": "Watch_Simulation",
+    "entries": [
+      { "name": "StartCmd", "address": "%I0.0", "displayFormat": "Bool", "comment": "Input" },
+      { "name": "RunOut", "address": "%Q0.0", "displayFormat": "Bool", "comment": "Output" },
+      { "name": "\"DB_Status\".StateCode", "address": "", "displayFormat": "DEC_signed", "comment": "Status code" }
+    ]
+  },
+  "forceTable": {
+    "name": "Force table",
+    "entries": [
+      { "address": "%IB0:P", "displayFormat": "Hex", "forceValue": "16#00", "comment": "Peripheral input byte for simulation" }
+    ]
+  },
+  "simTable": [
+    { "name": "StartCmd", "address": "%I0.0", "dataType": "Bool", "displayFormat": "Bool", "role": "Input", "note": "Toggle in PLCSIM SIM Table or force %IB0:P" },
+    { "name": "RunOut", "address": "%Q0.0", "dataType": "Bool", "displayFormat": "Bool", "role": "Output", "note": "Observe PLC output" }
+  ],
+  "testCases": [
+    {
+      "id": "T01",
+      "title": "Initial idle state",
+      "objective": "Verify safe startup output values in RUN with zero inputs",
+      "preconditions": "Virtual CPU downloaded and switched to RUN; all inputs 0",
+      "passCriteria": "RunOut=FALSE and StateCode=0",
+      "steps": [
+        {
+          "step": "T01/idle",
+          "inputs": { "%IB0:P": "16#00", "StartCmd": false },
+          "expected": { "RunOut": false, "StateCode": 0 },
+          "windowMs": [200, null],
+          "note": "Initial scan observation"
+        }
+      ]
+    }
+  ]
+}

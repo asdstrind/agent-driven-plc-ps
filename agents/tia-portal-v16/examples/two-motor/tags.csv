@@ -1,0 +1,11 @@
+name,dataType,address
+StartPB,Bool,%I0.0
+StopPB,Bool,%I0.1
+Motor1Fault,Bool,%I0.2
+Motor2Fault,Bool,%I0.3
+FaultReset,Bool,%I0.4
+CountReset,Bool,%I0.5
+Workpiece,Bool,%I0.6
+Motor1Feedback,Bool,%I0.7
+Motor1Cmd,Bool,%Q0.0
+Motor2Cmd,Bool,%Q0.1

@@ -1,0 +1,211 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Document>
+  <Engineering version="V16" />
+  <SW.Blocks.OB ID="0">
+    <AttributeList>
+      <AutoNumber>false</AutoNumber>
+      <SecondaryType>ProgramCycle</SecondaryType>
+      <Interface>
+        <Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v4">
+          <Section Name="Input" />
+          <Section Name="Temp" />
+          <Section Name="Constant" />
+        </Sections>
+      </Interface>
+      <MemoryLayout>Optimized</MemoryLayout>
+      <Name>Main</Name>
+      <Number>1</Number>
+      <ProgrammingLanguage>LAD</ProgrammingLanguage>
+    </AttributeList>
+    <ObjectList>
+      <SW.Blocks.CompileUnit ID="1" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Call UId="21">
+                  <CallInfo Name="FB_Sequence" BlockType="FB">
+                    <Instance Scope="GlobalVariable" UId="22">
+                      <Component Name="DB_Sequence" />
+                    </Instance>
+                    <Parameter Name="Start" Section="Input" Type="Bool" />
+                    <Parameter Name="Stop" Section="Input" Type="Bool" />
+                    <Parameter Name="Fault1" Section="Input" Type="Bool" />
+                    <Parameter Name="Fault2" Section="Input" Type="Bool" />
+                    <Parameter Name="ResetFault" Section="Input" Type="Bool" />
+                    <Parameter Name="ResetCount" Section="Input" Type="Bool" />
+                    <Parameter Name="Workpiece" Section="Input" Type="Bool" />
+                    <Parameter Name="Motor1Feedback" Section="Input" Type="Bool" />
+                    <Parameter Name="Motor1" Section="Output" Type="Bool" />
+                    <Parameter Name="Motor2" Section="Output" Type="Bool" />
+                    <Parameter Name="FaultLatched" Section="Output" Type="Bool" />
+                    <Parameter Name="BatchDone" Section="Output" Type="Bool" />
+                    <Parameter Name="Count" Section="Output" Type="Int" />
+                    <Parameter Name="DelayElapsed" Section="Output" Type="Time" />
+                  </CallInfo>
+                </Call>
+                <Access Scope="GlobalVariable" UId="23">
+                  <Symbol>
+                    <Component Name="StartPB" />
+                  </Symbol>
+                </Access>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="StopPB" />
+                  </Symbol>
+                </Access>
+                <Access Scope="GlobalVariable" UId="27">
+                  <Symbol>
+                    <Component Name="Motor1Fault" />
+                  </Symbol>
+                </Access>
+                <Access Scope="GlobalVariable" UId="29">
+                  <Symbol>
+                    <Component Name="Motor2Fault" />
+                  </Symbol>
+                </Access>
+                <Access Scope="GlobalVariable" UId="31">
+                  <Symbol>
+                    <Component Name="FaultReset" />
+                  </Symbol>
+                </Access>
+                <Access Scope="GlobalVariable" UId="33">
+                  <Symbol>
+                    <Component Name="CountReset" />
+                  </Symbol>
+                </Access>
+                <Access Scope="GlobalVariable" UId="35">
+                  <Symbol>
+                    <Component Name="Workpiece" />
+                  </Symbol>
+                </Access>
+                <Access Scope="GlobalVariable" UId="37">
+                  <Symbol>
+                    <Component Name="Motor1Feedback" />
+                  </Symbol>
+                </Access>
+                <Access Scope="GlobalVariable" UId="39">
+                  <Symbol>
+                    <Component Name="Motor1Cmd" />
+                  </Symbol>
+                </Access>
+                <Access Scope="GlobalVariable" UId="41">
+                  <Symbol>
+                    <Component Name="Motor2Cmd" />
+                  </Symbol>
+                </Access>
+              </Parts>
+              <Wires>
+                <Wire UId="24">
+                  <NameCon UId="21" Name="Start" />
+                  <IdentCon UId="23" />
+                </Wire>
+                <Wire UId="26">
+                  <NameCon UId="21" Name="Stop" />
+                  <IdentCon UId="25" />
+                </Wire>
+                <Wire UId="28">
+                  <NameCon UId="21" Name="Fault1" />
+                  <IdentCon UId="27" />
+                </Wire>
+                <Wire UId="30">
+                  <NameCon UId="21" Name="Fault2" />
+                  <IdentCon UId="29" />
+                </Wire>
+                <Wire UId="32">
+                  <NameCon UId="21" Name="ResetFault" />
+                  <IdentCon UId="31" />
+                </Wire>
+                <Wire UId="34">
+                  <NameCon UId="21" Name="ResetCount" />
+                  <IdentCon UId="33" />
+                </Wire>
+                <Wire UId="36">
+                  <NameCon UId="21" Name="Workpiece" />
+                  <IdentCon UId="35" />
+                </Wire>
+                <Wire UId="38">
+                  <NameCon UId="21" Name="Motor1Feedback" />
+                  <IdentCon UId="37" />
+                </Wire>
+                <Wire UId="40">
+                  <NameCon UId="21" Name="Motor1" />
+                  <IdentCon UId="39" />
+                </Wire>
+                <Wire UId="42">
+                  <NameCon UId="21" Name="Motor2" />
+                  <IdentCon UId="41" />
+                </Wire>
+                <Wire UId="43">
+                  <NameCon UId="21" Name="FaultLatched" />
+                  <OpenCon UId="44" />
+                </Wire>
+                <Wire UId="45">
+                  <NameCon UId="21" Name="BatchDone" />
+                  <OpenCon UId="46" />
+                </Wire>
+                <Wire UId="47">
+                  <NameCon UId="21" Name="Count" />
+                  <OpenCon UId="48" />
+                </Wire>
+                <Wire UId="49">
+                  <NameCon UId="21" Name="DelayElapsed" />
+                  <OpenCon UId="50" />
+                </Wire>
+                <Wire UId="51">
+                  <Powerrail />
+                  <NameCon UId="21" Name="en" />
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="2" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="3" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>Scan motor sequence</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="4" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Call UId="21">
+                  <CallInfo Name="FC_Diagnostics" BlockType="FC" />
+                </Call>
+              </Parts>
+              <Wires>
+                <Wire UId="22">
+                  <Powerrail />
+                  <NameCon UId="21" Name="en" />
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="5" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="6" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>Publish diagnostics from this scan</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+    </ObjectList>
+  </SW.Blocks.OB>
+</Document>

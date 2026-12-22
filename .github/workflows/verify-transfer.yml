@@ -1,0 +1,30 @@
+name: Verify the original PS16 loopback study
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-transfer.yml']
+permissions:
+  contents: write
+jobs:
+  upload:
+    if: github.repository == 'asdstrind/agent-driven-plc-ps' && github.event.before == '7321264d302a5abfc06cc6548d4e82fc7a9441b7'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the original bytes and store the single Git object
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src/ps16
+          cat Warehouse40.psz.part{1,2,3} > Warehouse40.psz
+          echo '36aa18f4695c4e24b644f730d0ec9205f0b701950e716c559936932663ddbc7d  Warehouse40.psz' | sha256sum -c -
+          test "$(git hash-object Warehouse40.psz)" = "b7c3789dcb59903b54dee475d1c8b1b10406a696"
+          python3 -m zipfile -t Warehouse40.psz
+          python3 -B ../../verify.py
+          python3 -c 'import base64,json,pathlib; print(json.dumps({"encoding":"base64","content":base64.b64encode(pathlib.Path("Warehouse40.psz").read_bytes()).decode()}))' |
+            gh api --method POST "repos/$GITHUB_REPOSITORY/git/blobs" --input - --jq .sha
