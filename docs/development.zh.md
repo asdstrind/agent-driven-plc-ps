@@ -117,7 +117,8 @@ X、Y、Z 在 PS 中分别对应 j1、j3、j2。[标定表](../src/plc/16库位�
 | [工单](../evidence/loopback/routes.csv) 与 [步位](../evidence/loopback/positions.csv) | 16 个库位双向各一次，每单 14 步，合计 448 行 |
 | [事件](../evidence/loopback/events.csv) 与 [双带](../evidence/loopback/belts.csv) | 交接、补盘、两带正反停的观测数据 |
 | 课堂 6 单、S15 原速往返、S02 快速往返 | 留作补充回归，与主批次有重叠 |
-| 操作者现场反馈 | 已完成手动、自动、双带和虚实联调。现场视频与逐路线记录待补 |
+| 操作者现场反馈 | 手动控制、自动出入库、双传送带和虚实联调均已完成 |
+| [横屏](../media/field/side.mp4) 与 [竖屏](../media/field/front.mp4) 实拍 | 可在同一画面里对照设备和 PS 模型的运动。未提供现场逐路线记录，视频也无法量化同步时延 |
 
 现场最终文件由操作者按路径确认。我们保留了 [TIA 工作目录](../projects/plc/Stage40_Twin.zip) 与 [PS 现场工程](../projects/ps/Warehouse40_PLC.psz)，把 [本机测试模型](../src/ps16/Warehouse40.psz) 放在回环代码旁。三者各有独立指纹。最后一次整理验证重新编译了 PS 扩展并离线重算数据，没有重新下装 PLC 或操作现场设备。
 

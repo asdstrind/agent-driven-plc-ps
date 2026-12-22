@@ -4,9 +4,11 @@
 
 **How we used an agent to develop a 16-slot warehouse, from reading an existing engineering project to commissioning the physical cell and its digital twin.**
 
-[![The S02 pallet carries nine colored blocks away from the rack in the Stage40 loopback](media/stills/s02-transfer.png)](docs/development.en.md)
+| [Horizontal travel · 03:56](media/field/side.mp4) | [Descent · 03:32](media/field/front.mp4) |
+| --- | --- |
+| [![PS on the left and the stacker crane travelling along the rail on the right](media/field/side.gif)](media/field/side.mp4) | [![The fork descends above a laptop displaying the PS model](media/field/front.gif)](media/field/front.mp4) |
 
-*Stage40 · S02 retrieval. Follow the nine colored blocks to match the PLC order to the PS joints and the virtual pallet transfer.*
+*On-site commissioning at 8× speed. Click either preview for the full silent recording at normal speed. The [gallery](docs/gallery.md) has timestamps and simulation views.*
 
 | Control | Digital twin | Interface | Local verification |
 | --- | --- | --- | --- |
@@ -14,7 +16,7 @@
 
 “Fully agent-driven” describes the development workflow. Codex read the reference material, wrote code and configuration scripts, called MCP tools, inspected native projects, checked geometry and analyzed failed runs. People defined the process, checked physical directions, operated the equipment and accepted the result. At runtime, the PLC executes the control program and PS follows its signals. Motion does not require an LLM.
 
-**The operator confirmed four functions on site** — manual control, automatic storage and retrieval, independent conveyors and synchronized operation of the physical and virtual cell. The visuals here come from engineering tools and simulation. The 32 recorded routes were tested locally. Field footage and a per-route field log are still pending.
+**The operator confirmed four functions on site** — manual control, automatic storage and retrieval, independent conveyors and synchronized operation of the physical cell and its twin. Both recordings show the machine and PS in the same frame so you can compare travel directions. The **32 / 32** result comes from the local loopback. No per-route field log was supplied.
 
 ## Watch a pallet change hands
 
@@ -25,6 +27,8 @@
 These accelerated GIFs show an early S05 demonstration. Watch the **[short-stroke film · 02:32](media/s05-short.mp4)**, [Y travel from 0 to 5 mm and back](media/axis-y.mp4), or the [fork close-up](media/handoff.mp4). The [S15 film · 02:10](media/s15-full.mp4) uses a teammate's earlier full-stroke model. The field version tracks Y **1∶1 over 0–5 mm**.
 
 ### Check the first Stage40 order
+
+Follow the nine colored blocks on the S02 pallet in the local loopback to match each PLC step with the PS joint motion and pallet transfer.
 
 | 03 · Pick | 06 · Transfer | 09 · Place |
 | --- | --- | --- |

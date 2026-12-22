@@ -115,7 +115,8 @@ The model has four movable pallets. To cover every slot, the test stages an avai
 | [Orders](../evidence/loopback/routes.csv) and [positions](../evidence/loopback/positions.csv) | Each of 16 slots tested in both directions, with 14 steps per order and 448 rows |
 | [Events](../evidence/loopback/events.csv) and [belts](../evidence/loopback/belts.csv) | Handoffs, staging, forward, reverse and stopped states |
 | Six-order classroom test, S15 at 1× and a quick S02 round trip | Additional regressions overlapping the main batch |
-| Operator report | Manual, automatic, conveyor and twin functions completed on site. Field footage and a per-route field log remain pending |
+| Operator report | Manual control, automatic storage and retrieval, both conveyors and the twin were commissioned on site |
+| [Landscape](../media/field/side.mp4) and [portrait](../media/field/front.mp4) recordings | The hardware and its PS model move in the same frame. The footage does not quantify latency. No per-route field log was supplied |
 
 The operator identified the final projects by their working paths. The [TIA directory](../projects/plc/Stage40_Twin.zip) and [field PS study](../projects/ps/Warehouse40_PLC.psz) are archived separately from the [loopback study](../src/ps16/Warehouse40.psz). During packaging we rebuilt the extension and recomputed the recorded results offline. We did not deploy to the PLC or operate the cell.
 
