@@ -18,21 +18,18 @@
 
 **The operator confirmed four functions on site** — manual control, automatic storage and retrieval, independent conveyors and synchronized operation of the physical cell and its twin. Both recordings show the machine and PS in the same frame so you can compare travel directions. The **32 / 32** result comes from the local loopback. No per-route field log was supplied.
 
-## Watch a pallet change hands
+## Follow a loaded pallet
 
-| [Retrieve S05 → FF01](media/s05-retrieval.mp4) | [Store FF05 → S05](media/s05-storage.mp4) |
-| --- | --- |
-| [![Short-stroke retrieval preview](media/s05-out.gif)](media/s05-retrieval.mp4) | [![Short-stroke storage preview](media/s05-in.gif)](media/s05-storage.mp4) |
+Follow the nine colored blocks on `YL_2` from S02 to FF01. A separate order takes the same pallet from FF05 back to S02. Both runs come from the Stage40 local loopback. The Y axis tracks **0–5 mm at 1∶1** and the lift is **15 mm**.
 
-These accelerated GIFs show an early S05 demonstration. Watch the **[short-stroke film · 02:32](media/s05-short.mp4)**, [Y travel from 0 to 5 mm and back](media/axis-y.mp4), or the [fork close-up](media/handoff.mp4). The [S15 film · 02:10](media/s15-full.mp4) uses a teammate's earlier full-stroke model. The field version tracks Y **1∶1 over 0–5 mm**.
+| Order | 05 · Retract with load | 07 · Transfer | 10 · Placed |
+| --- | --- | --- | --- |
+| S02 → FF01 | ![Retract at S02](media/stills/s02-pick.png) | ![Carry to FF01](media/stills/s02-transfer.png) | ![Placed at FF01](media/stills/s02-drop.png) |
+| FF05 → S02 | ![Retract at FF05](media/stills/s02-in-fork.png) | ![Carry to S02](media/stills/s02-in-travel.png) | ![Placed at S02](media/stills/s02-in.png) |
 
-### Check the first Stage40 order
+### Match each capture to the recorded event
 
-Follow the nine colored blocks on the S02 pallet in the local loopback to match each PLC step with the PS joint motion and pallet transfer.
-
-| 03 · Pick | 06 · Transfer | 09 · Place |
-| --- | --- | --- |
-| ![The fork takes YL_2](media/stills/s02-pick.png) | ![YL_2 travels toward FF01](media/stills/s02-transfer.png) | ![YL_2 reaches FF01](media/stills/s02-drop.png) |
+PS picked the pallet at step 3 and released it at step 9. The captures above show the resulting states. Check the [event log](evidence/loopback/events.csv) and [raw samples](evidence/loopback/recording.zip) separately.
 
 Open order 1 in [routes.csv](evidence/loopback/routes.csv) and steps 0–13 in [positions.csv](evidence/loopback/positions.csv). The pick occurs at X, Y, Z = 265, 5, 545 mm. Z rises to 560 mm and the fork retracts before the carriage travels. At FF01 the fork lowers 15 mm and releases `YL_2`. The 0.0002 mm placement discrepancy is a virtual measurement. It says nothing about machine precision.
 

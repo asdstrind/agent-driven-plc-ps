@@ -18,21 +18,18 @@
 
 **操作者已在现场确认**手动控制、自动出入库、双传送带控制和虚实联调。两段实拍把设备与 PS 模型放在同一画面里，方便对照运动方向。**32 / 32** 来自本机回环，现场未提供逐路线记录。
 
-## 先看货叉怎样完成一次交接
+## 货叉怎样交接一盘物料
 
-| [S05 出库 → FF01](media/s05-retrieval.mp4) | [FF05 入库 → S05](media/s05-storage.mp4) |
-| --- | --- |
-| [![短行程出库预览](media/s05-out.gif)](media/s05-retrieval.mp4) | [![短行程入库预览](media/s05-in.gif)](media/s05-storage.mp4) |
+跟着 S02 托盘 `YL_2` 上的九个色块，看它从货架送到 FF01，再看另一单从 FF05 送回 S02。两单均取自 Stage40 本机回环，Y 轴按 **0–5 mm、1∶1** 跟随，Z 轴取放高差为 **15 mm**。
 
-上面是早期 S05 的加速预览。看完整动作可以打开 **[短行程成片 · 02:32](media/s05-short.mp4)**、[Y 轴 0 → 5 → 0 mm](media/axis-y.mp4) 或 [抓放特写](media/handoff.mp4)。[另一部 S15 成片 · 02:10](media/s15-full.mp4) 用早期组员模型展示全行程。现场终版的 Y 轴仍按 **0–5 mm、1∶1** 跟随。
+| 工单 | 05 · 带盘缩叉 | 07 · 转运 | 10 · 已放盘 |
+| --- | --- | --- | --- |
+| S02 → FF01 | ![S02 出库缩叉](media/stills/s02-pick.png) | ![移向 FF01](media/stills/s02-transfer.png) | ![放至 FF01](media/stills/s02-drop.png) |
+| FF05 → S02 | ![FF05 入库缩叉](media/stills/s02-in-fork.png) | ![移向 S02](media/stills/s02-in-travel.png) | ![放回 S02](media/stills/s02-in.png) |
 
-### 回到 Stage40，核对第一张工单
+### 截图步号与交接事件
 
-在本机回环中，跟着 S02 托盘上的九个色块，可以把 PLC 工单步号、PS 关节运动和托盘交接对应起来。
-
-| 03 · 取盘 | 06 · 转运 | 09 · 放盘 |
-| --- | --- | --- |
-| ![S02 货叉接管 YL_2](media/stills/s02-pick.png) | ![YL_2 随货叉向 FF01 移动](media/stills/s02-transfer.png) | ![YL_2 到达 FF01](media/stills/s02-drop.png) |
+PS 在第 3 步抓取，第 9 步释放。上表的截图记录的是动作后的状态。[交接事件](evidence/loopback/events.csv) 与[原始采样](evidence/loopback/recording.zip) 可分别核对。
 
 打开 [routes.csv](evidence/loopback/routes.csv) 的第 1 单，再看 [positions.csv](evidence/loopback/positions.csv) 的第 0–13 步。取盘时 X、Y、Z 为 265、5、545 mm。抬升时 Z 到 560 mm，货叉缩回后才横移。到 FF01 下降 15 mm，`YL_2` 解除附着。记录里的 0.0002 mm 是虚拟落点偏差，不能据此推算真机精度。
 

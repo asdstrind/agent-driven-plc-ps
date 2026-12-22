@@ -2,8 +2,8 @@
 
 # 仓储影像馆 · Warehouse gallery
 
-**37 张静帧 · 8 个 GIF · 12 个 MP4**  
-**37 stills · 8 GIFs · 12 MP4 files**
+**36 张静帧 · 5 个 GIF · 5 个 MP4**  
+**36 stills · 5 GIFs · 5 MP4 files**
 
 这里收录现场实拍、工程截图、PS 视口和本机回环记录。GIF 加速或逐步显示。MP4 是静音 H.264 浏览副本，保留原片时间轴和画面文字。点击动图或片名打开视频文件页。若浏览器没有内联播放器，可选择 **Download raw file**。
 
@@ -30,7 +30,7 @@ In the landscape clip, compare the blue mast on the laptop at left with the cran
 | --- | --- |
 | ![Manual](../media/stills/manual-y5.png) | ![Belts](../media/stills/belts.png) |
 
-| 工单 / Order | 取盘 / Pick | 转运 / Carry | 放盘 / Place |
+| 工单 / Order | 05 · 带盘缩叉 / Retract | 07 · 转运 / Carry | 10 · 已放盘 / Placed |
 | --- | --- | --- | --- |
 | S02 → FF01 | ![Pick](../media/stills/s02-pick.png) | ![Carry](../media/stills/s02-transfer.png) | ![Place](../media/stills/s02-drop.png) |
 | FF05 → S02 | ![Pick](../media/stills/s02-in-fork.png) | ![Carry](../media/stills/s02-in-travel.png) | ![Place](../media/stills/s02-in.png) |
@@ -60,27 +60,7 @@ These four sequences show the Stage40 local run, with 5 mm Y travel and a 15 mm 
 
 [双带标线与托盘位移 / Measured marker and tray motion](../evidence/loopback/belts.csv)
 
-## 03　S05 短行程 / Early short-stroke study
-
-[![S05 短行程片 / Short-stroke film](../media/stills/s05.jpg)](../media/s05-short.mp4)
-
-| 出库 / Retrieval | 入库 / Storage |
-| --- | --- |
-| [![S05 to FF01](../media/s05-out.gif)](../media/s05-retrieval.mp4) | [![FF05 to S05](../media/s05-in.gif)](../media/s05-storage.mp4) |
-
-[![货叉交接 / Fork close-up](../media/fork.gif)](../media/handoff.mp4)
-
-| 片名 / Film | 时长 / Length | 观察重点 / Focus |
-| --- | ---: | --- |
-| [主片 / Complete film](../media/s05-short.mp4) | 02:32 | 0 → 5 → 0 mm |
-| [全景 / Cell overview](../media/overview.mp4) | 00:14 | 货架、堆垛机、双带 / Rack, crane, belts |
-| [Y 轴 / Y axis](../media/axis-y.mp4) | 00:23 | 小行程与实时读数 / Short stroke and readout |
-| [自动出库 / Retrieval](../media/s05-retrieval.mp4) | 00:32 | S05 → FF01 |
-| [自动入库 / Storage](../media/s05-storage.mp4) | 00:32 | FF05 → S05 |
-| [抓放 / Fork close-up](../media/handoff.mp4) | 00:20 | 附着与释放 / Attach and release |
-| [早期异常演示 / Early gating trial](../media/early-gating.mp4) | 00:17 | 旧版断线与抑制逻辑，仅作演进记录 / Historical behavior only |
-
-## 04　S15 全行程 / Earlier full-stroke study
+## 03　S15 全行程 / Earlier full-stroke study
 
 [![S15 组员模型 / Teammate's S15 study](../media/s15-out.gif)](../media/s15-full.mp4)
 
@@ -103,8 +83,8 @@ This earlier teammate study aligns at about 184 mm and places at FF01 at about 1
 | [抓放特写 / Pick and place](../media/s15-handoff.mp4) | 01:18.9 |
 | [全行程 / Full Y stroke](../media/s15-stroke.mp4) | 00:53 |
 
-## 05　收录范围 / Inventory scope
+## 04　收录范围 / Inventory scope
 
-2026 年 12 月 21 日的本机盘点选入 195 条图片记录，按文件内容去重后是 191 份。19 个视频文件含 2 部主片、8 段分镜、4 个视口原录、3 个制作过程文件与 2 份教学参考。本仓库保存了 10 个成片或分镜浏览副本。两部主片与分镜内容有重叠。原始录屏、成千上万张逐帧素材和教学参考视频留在原工程内。两段后续补充的现场录像另计，各抽取一张静帧和一个 GIF。
+2026 年 12 月 21 日的本机盘点选入 195 条图片记录，按文件内容去重后是 191 份。19 个视频文件含 2 部主片、8 段分镜、4 个视口原录、3 个制作过程文件与 2 份教学参考。当前保留 3 份早期 S15 浏览副本。早期 S05 演示存在物料穿模，相关合辑、分镜、动图和封面均已撤下。后续补充的两段现场录像各有一张静帧和一个 GIF。
 
-The December 21, 2026 inventory contained 195 curated image records with 191 distinct contents. Its 19 video files comprised two finished films, eight segments, four raw captures, three production intermediates and two teaching references. The ten viewing copies here include overlapping material. Raw footage, frame sequences and teaching references remain with the original projects. The two on-site recordings were added separately after that inventory. Each contributes one still and one GIF.
+The December 21, 2026 inventory contained 195 curated image records with 191 distinct contents. Its 19 video files comprised two finished films, eight segments, four raw captures, three production intermediates and two teaching references. Three S15 videos remain from this set. We removed the early S05 film, segments, previews and cover because the load clipped through the model. Each of the two later field recordings contributes one still and one GIF.

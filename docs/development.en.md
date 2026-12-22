@@ -34,7 +34,7 @@ In late November we compared the instructor's project, device documentation, ope
 
 The early December video showed the fork in two positions, in and out. An early interpretation treated Y as a two-state actuator. The operator clarified that Y was continuously positioned and the experiment deliberately limited travel to 5 mm. By Stage15 all three axes used absolute positioning. Positive X goes right, positive Y extends the fork and positive Z moves up. The final pick and place lift was 15 mm.
 
-Multiplying the Y signal would have made the fork appear to reach deeper while misrepresenting its travel. We kept `TargetPosY := PlcPosY` and handled the visual gap explicitly in the virtual transfer. Compare the [Y-axis close-up](../media/axis-y.mp4) with the [earlier full-stroke S15 model](../media/s15-full.mp4).
+Multiplying the Y signal would have made the fork appear to reach deeper while misrepresenting its travel. We kept `TargetPosY := PlcPosY` and handled the visual gap explicitly in the virtual transfer. Compare the [Stage40 manual extension capture](../media/stills/manual-y5.png) with the [earlier full-stroke S15 model](../media/s15-full.mp4).
 
 ## 03　Read, move and reopen a PS16 study
 
