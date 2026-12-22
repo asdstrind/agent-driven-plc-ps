@@ -54,7 +54,7 @@
    ```
 
    实测输出见 `lad-xsd.log`（FB 1+11 段、Main 1+2 段通过）和 `static-scan.log`（4 组 PASS，最后一行为 “Offline graph model only...”，不能当仿真结果）。
-6. **普通版仿真**：按 [仿真指南](D:/PLC/docs/PLC_Functional_Test_V16_仿真指南.md) 和 [verification](../../references/verification.md) 执行启动仿真、下载、RUN、强制输入和 DB 监视。运行时证据见下节。
+6. **普通版仿真**：按 仿真指南（本机记录 `D:/PLC/docs/PLC_Functional_Test_V16_仿真指南.md`） 和 [verification](../../references/verification.md) 执行启动仿真、下载、RUN、强制输入和 DB 监视。运行时证据见下节。
 
 ## 运行期测试记录
 
@@ -64,7 +64,7 @@
 - 在线确认与初始状态：`virtual-t01-idle.jpg`（TIA 状态栏“已通过地址 IP=192.168.0.1 连接到 MotorPLC”，DB_Diagnostics 监视值 StateCode=0、Count=0）。
 - 用例截图（实际存在）：`virtual-t02-start-input.jpg`（强制表 `%IB0:P` = `16#01`）、`virtual-t02-latched.jpg`（StateCode=10、Running=TRUE）、`virtual-t03-03s.jpg`、`virtual-t04-feedback-lost.jpg`、`virtual-t09-held-high.jpg`、`virtual-t10-count-4.jpg`、`virtual-t10-count-5.jpg`、`virtual-t11-blocked-input.jpg`、`virtual-t11-blocked.jpg`、`virtual-t11-reset.jpg`。
 - T05、T06、T07、T08、T12、T13 仍待实际仿真。批满复位后重启属于 T11，不能代替停止后的 T06。
-- ALM 崩溃后服务已运行，但精确复测 TIA 集成启动仍报缺少 STEP 7 V16 许可证。见 [环境排查](../../references/environment.md) 和 [功能验收](D:/PLC/docs/PLC_Functional_Test_V16_测试报告.md)。
+- ALM 崩溃后服务已运行，但精确复测 TIA 集成启动仍报缺少 STEP 7 V16 许可证。见 [环境排查](../../references/environment.md) 和 功能验收（本机记录 `D:/PLC/docs/PLC_Functional_Test_V16_测试报告.md`）。
 
 ## 复现注意
 

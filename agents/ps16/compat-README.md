@@ -43,9 +43,9 @@ python "$sdkTools\acceptance.py" --pid $run.pid --codex $codexExe `
 - 机器人运动学使用 `list_robots`、`inspect_robot` 和 `robot_forward_kinematics`。可以在 `robot_forward_kinematics` 的 `joint_values` 中计算第二个目标。用 `process_create_operation` 建复合工序和机器人工序，再用 `process_create_waypoint` 插入 Via。
 - `simulation_control` 先返回排队结果。用 `simulation_status` 确认开始、完成和错误。导出后调用 `release`，等待 `state=idle`。碰撞报告说明其离散采样范围。
 - `study_status.modified_components` 与 `open_modeling_component_id` 提供保存前诊断。PSZ 保存会拒绝仍处于建模状态或被原生 SDK 标记为已修改的组件。需要保存这些改动时，可在隔离工程中处理组件和原型，再复验工程保存。
-- PLC 工具使用无地址且无外部映射的本机信号。设备逻辑元数据与 MCP 单步虚拟反馈分别有独立接口及结果。[PLC 工具与兼容性](VirtualIO-PS16.md)
+- PLC 工具使用无地址且无外部映射的本机信号。设备逻辑元数据与 MCP 单步虚拟反馈分别有独立接口及结果。[PLC 工具与兼容性](compat-VirtualIO-PS16.md)
 
-工具参数以 MCP `tools/list` 的 JSON Schema 为准。工具清单包含参数名称、权限和功能说明。[工具清单](TOOLS.zh-CN.md)
+工具参数以 MCP `tools/list` 的 JSON Schema 为准。工具清单包含参数名称、权限和功能说明。[工具清单](compat-TOOLS.zh-CN.md)
 
 ## 卸载与回滚
 
