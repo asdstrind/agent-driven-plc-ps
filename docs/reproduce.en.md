@@ -4,7 +4,7 @@
 
 ## 1 · Without vendor software
 
-Download and extract the repository or clone it with access to the private project. Run from its root. Python 3.10+ and the standard library are sufficient. Use `--logs-only` to omit the field file checks.
+Download and extract the repository archive or clone it with Git. Run from its root. Python 3.10+ and the standard library are sufficient. Use `--logs-only` to omit the field file checks.
 
 ```sh
 python verify.py

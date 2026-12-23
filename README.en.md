@@ -82,7 +82,7 @@ python verify.py
 
 [Reproduction and build notes](docs/reproduce.en.md) · [More images, GIFs and videos](docs/gallery.en.md) · [Scope and attribution](docs/credits.en.md)
 
-This is a private release candidate. The field artifacts contain device configuration. A qualified lab operator must review the cell and safety conditions before use. Course materials, teammate assets and site-specific data still need review before publication.
+This repository supports study and offline verification. The field projects contain device configurations. A qualified lab operator must review the cell and safety conditions before use. Check permissions separately before redistributing native projects, course materials, teammate models or site footage.
 
 ## License
 
